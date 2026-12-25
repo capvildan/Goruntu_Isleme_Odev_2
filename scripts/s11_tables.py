@@ -3,6 +3,8 @@
 Sayılar ``\\V{anahtar}`` ile çağrılır; anahtarlar report/generated/values.tex içindedir.
 """
 import _bootstrap  # noqa: F401
+import re
+
 import numpy as np
 import pandas as pd
 from nucseq import config, features as F, lock
@@ -35,7 +37,7 @@ def tex(name, cols, head, rows, mid=()):
     for i, r in enumerate(rows):
         if i in mid:
             body.append(r"\midrule")
-        body.append(" & ".join(map(str, r)) + r" \\")
+        body.append(re.sub(r"(?<![\w$-])-(?=\d)", "$-$", " & ".join(map(str, r))) + r" \\")
     (G / f"{name}.tex").write_text("\n".join(body + [r"\bottomrule", r"\end{tabular}"]) + "\n", encoding="utf-8")
 
 
@@ -336,6 +338,8 @@ def log_excerpts():
     for name, step, keep in (("log_lock", "s07_predict_lock", 48), ("log_eval", "s08_evaluate", 0)):
         run = sorted((ROOT / "logs" / "runs").glob(f"*_{step}"))[-1]
         lines = (run / "run.log").read_text(encoding="utf-8").splitlines()
+        if step == "s07_predict_lock":
+            lines = lines[:12] + ["..."] + lines[-2:]
         if step == "s08_evaluate":
             i = next(k for k, s in enumerate(lines) if "Dengeli doğruluk:" in s)
             lines = lines[:2] + ["..."] + lines[i:i + 20] + ["..."] + lines[-1:]
@@ -354,6 +358,6 @@ if __name__ == "__main__":
         put("commit.two", c2[0][:10] if c2 else "bekliyor")
         put("repo", "https://github.com/capvildan/Goruntu_Isleme_Odev_2")
         (G / "values.tex").write_text("% s11_tables.py üretir; elle değiştirmeyin\n" + "".join(
-            f"\\expandafter\\def\\csname v@{k}\\endcsname{{{v}}}\n" for k, v in V.items()), encoding="utf-8")
+            f"\\expandafter\\def\\csname v@{k}\\endcsname{{{v}}}\n" for k, v in ((k, re.sub(r"^-(?=\d)", "$-$", v)) for k, v in V.items())), encoding="utf-8")
         run.info(f"{len(V)} değer, {len(list(G.glob('tab_*.tex')))} tablo yazıldı; commit'ler {V['commit.one']} → {V['commit.two']}")
         run.event("tables", values=len(V))

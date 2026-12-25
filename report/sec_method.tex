@@ -36,19 +36,19 @@ Beş karelik tampon, aynı çekirdeğin iki blokta görünmesini önlemez. TRA k
 İki hat Şekil~\ref{fig:flow}'da birlikte gösterilmiştir. Yalnızca ham maskenin üretimi farklıdır. Son işlem fonksiyonu, öznitelik fonksiyonları, seçim ve karar kuralları ortaktır. Böylece A ile B arasındaki fark maskelere bağlanabilir. Derin öğrenme yalnızca B'nin segmentasyonunda kullanılmıştır.
 
 \begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{flow}
+\includegraphics[width=.86\textwidth]{flow}
 \caption{İki yöntemin paralel işlem hattı. Her yöntem kendi maskelerinden kendi öznitelik tablosunu üretir.}\label{fig:flow}\end{figure*}
 
 Test kaydı iki aşamalıdır (Şekil~\ref{fig:protocol}). Ayarlar ve test tahminleri birinci commit'e (\texttt{\V{commit.one}}) yazılmış, test ölçütleri daha sonraki ikinci commit'te (\texttt{\V{commit.two}}) eklenmiştir. Test bloğunun referans maskeleri kod içinde kilitlidir. Kilit, tahmin dosyalarının SHA-256 özetleri birinci commit'teki özetlerle aynıysa açılır. Tek istisna, yönergenin istediği iz kesişimi ve anotasyon kapsamı denetimidir; bu denetim başarı ölçütü üretmez.
 
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{protocol}
-\caption{İki aşamalı test kaydı ve kilit denetimi.}\label{fig:protocol}\end{figure}
+\begin{figure*}[t]\centering
+\includegraphics[width=.92\textwidth]{protocol}
+\caption{İki aşamalı test kaydı ve kilit denetimi.}\label{fig:protocol}\end{figure*}
 
 \subsection{A yöntemi: klasik hat ve vizeye göre değişiklikler}
-Ara sınavdaki nihai hat başlangıç noktasıdır: 256 düzeyli histogram eşitleme, Gauss ağırlıklı uyarlamalı eşik (blok 151, $c=0{,}05$), yarıçapı 3 olan diskle bir kez açma, delik doldurma, uzaklık dönüşümü üzerinde işaretçi kontrollü watershed~\cite{vincent1991} (tepe uzaklığı 25, yumuşatma $\sigma=2$) ve en az 100 piksel alan koşulu. Bir piksel, yerel eşiğin $c$ kadar üstündeyse ön plandır.
+Ara sınavdaki nihai hat başlangıç noktasıdır: 256 düzeyli histogram eşitleme, Gauss ağırlıklı uyarlamalı eşik (blok 151, $c=0.05$), yarıçapı 3 olan diskle bir kez açma, delik doldurma, uzaklık dönüşümü üzerinde işaretçi kontrollü watershed~\cite{vincent1991} (tepe uzaklığı 25, yumuşatma $\sigma=2$) ve en az 100 piksel alan koşulu. Bir piksel, yerel eşiğin $c$ kadar üstündeyse ön plandır.
 
-Eski ve yeni ayar aynı 32 doğrulama karesinde karşılaştırılmıştır (Tablo~\ref{tab:tuning}, Şekil~\ref{fig:tuning}). Seçim ölçütü taramadan önce sabitlenmiştir: TRA işaretlerine göre nesne F1, eşitlikte sayım MAE, sonra ST Dice. Birinci ölçüt sayım hatası değildir, çünkü kaçırılan ve fazladan bulunan nesneler sayımda birbirini götürebilir. İlk taramanın en iyisi ızgaranın kenarında çıktığı için ızgara bir kez genişletilmiştir. Genişletilmiş ızgarada da en iyi ayar bazı eksenlerde kenardadır; ilk sekiz ayarın nesne F1 değerleri 0,01 aralığında olduğundan ve aynı 32 kareye aşırı uyumdan kaçınmak için tarama burada durdurulmuştur. Seçilen ayarda eşitlemeden sonra çekirdek boyu \V{raw.A.gauss_ksize} olan Gauss süzgeci, blok \V{raw.A.block_size}, $c=\V{raw.A.c}$; son işlemde açma yarıçapı \V{post.A.open_radius}, tepe uzaklığı \V{post.A.min_distance} ve en küçük alan \V{post.A.min_area} kullanılır. Sekansa göre farklı parametre seçilmemiştir.
+Eski ve yeni ayar aynı 32 doğrulama karesinde karşılaştırılmıştır (Tablo~\ref{tab:tuning}, Şekil~\ref{fig:tuning}). Seçim ölçütü taramadan önce sabitlenmiştir: TRA işaretlerine göre nesne F1, eşitlikte sayım MAE, sonra ST Dice. Birinci ölçüt sayım hatası değildir, çünkü kaçırılan ve fazladan bulunan nesneler sayımda birbirini götürebilir. İlk taramanın en iyisi ızgaranın kenarında çıktığı için ızgara bir kez genişletilmiştir. Genişletilmiş ızgarada da en iyi ayar bazı eksenlerde kenardadır; ilk sekiz ayarın nesne F1 değerleri 0.01 aralığında olduğundan ve aynı 32 kareye aşırı uyumdan kaçınmak için tarama burada durdurulmuştur. Seçilen ayarda eşitlemeden sonra çekirdek boyu \V{raw.A.gauss_ksize} olan Gauss süzgeci, blok \V{raw.A.block_size}, $c=\V{raw.A.c}$; son işlemde açma yarıçapı \V{post.A.open_radius}, tepe uzaklığı \V{post.A.min_distance} ve en küçük alan \V{post.A.min_area} kullanılır. Sekansa göre farklı parametre seçilmemiştir.
 
 \begin{table*}[t]\caption{Son işlem ayarlarının doğrulama karşılaştırması (32 kare; sayım ve nesne F1 için TRA, Dice için ST referansı)}\label{tab:tuning}\centering
 \nattab{tab_tuning}\end{table*}
@@ -60,16 +60,16 @@ Eski ve yeni ayar aynı 32 doğrulama karesinde karşılaştırılmıştır (Tab
 \subsection{B yöntemi: U-Net eğitimi}
 Öğretim elemanının sağladığı \texttt{UNet\_Starter.ipynb} dosyasındaki model ve eğitim kodu değiştirilmeden kullanılmıştır. Yalnızca seed'in kaynağı (\texttt{SON\_BES}) girilmiş, donanım ve süre kaydı eklenmiştir. Model~\cite{ronneberger2015} tek kanallı 2B U-Net'tir; dört seviyede 16, 32, 64 ve 128, darboğazda 256 filtre bulunur (Şekil~\ref{fig:unet}). Her kare $256\times256$ piksellik 16 yamaya, adım 256 ile bölünür. 1024, 256'nın katı olduğundan dolguya gerek kalmaz. Hedef, ST etiketinin sıfırdan büyük olduğu piksellerdir.
 
-\begin{figure*}[t]\centering
-\includegraphics[width=.92\textwidth]{unet}
-\caption{Kullanılan U-Net. Boyutlar yükseklik $\times$ genişlik $\times$ kanal sayısıdır.}\label{fig:unet}\end{figure*}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{unet}
+\caption{Kullanılan U-Net. Boyutlar yükseklik $\times$ genişlik $\times$ kanal sayısıdır.}\label{fig:unet}\end{figure}
 
-Tek model, iki sekansın 98 geliştirme karesiyle (1568 yama) rastgele başlangıçtan eğitilmiştir. Adam~\cite{kingma2015}, öğrenme oranı 0,001, batch \V{unet.batch} ve BCEWithLogits + Dice kaybı kullanılmıştır. Üst sınır 30 epoch'tur; doğrulama Dice değeri beş epoch iyileşmezse eğitim durur. Yoğunluklar geliştirme karelerinin ortak en küçük ve en büyük değerleriyle $[0,1]$ aralığına taşınır. 32 doğrulama karesinde en yüksek ortalama kare Dice değerini veren ağırlıklar saklanır. Tahminde logitlere bir kez sigmoid uygulanır, olasılık $\geq 0{,}50$ ise ön plan kabul edilir ve yamalar aynı sırayla birleştirilir. Önceden eğitilmiş ağırlık veya ikinci bir model kullanılmamıştır.
+Tek model, iki sekansın 98 geliştirme karesiyle (1568 yama) rastgele başlangıçtan eğitilmiştir. Adam~\cite{kingma2015}, öğrenme oranı 0.001, batch \V{unet.batch} ve BCEWithLogits + Dice kaybı kullanılmıştır. Üst sınır 30 epoch'tur; doğrulama Dice değeri beş epoch iyileşmezse eğitim durur. Yoğunluklar geliştirme karelerinin ortak en küçük ve en büyük değerleriyle $[0,1]$ aralığına taşınır. 32 doğrulama karesinde en yüksek ortalama kare Dice değerini veren ağırlıklar saklanır. Tahminde logitlere bir kez sigmoid uygulanır, olasılık $\geq 0.50$ ise ön plan kabul edilir ve yamalar aynı sırayla birleştirilir. Önceden eğitilmiş ağırlık veya ikinci bir model kullanılmamıştır.
 
 \subsection{Maske temizliği ve nesne kaydı}
 İki yönteme aynı sıra uygulanır: açma, delik doldurma, watershed veya 8 komşuluklu etiketleme, küçük nesneleri çıkarma. İşlemler birleştirilmiş $1024\times1024$ karede yapılır, böylece yama sınırındaki bir çekirdek iki kez sayılmaz. Yalnızca parametreler yönteme göre doğrulamada seçilir. Her nesneye kare içinde benzersiz bir kimlik verilir.
 
-Kenar kuralı ölçümden önce belirlenmiştir. Görüntü kenarına değen nesne sayıma girer, fakat şekli kesik olduğu için sınıflandırmada geçersizdir. Doluluğu 0,80 altında olan nesne çıkarılmaz, yalnızca işaretlenir; çıkarılması birleşme hatalarını gizlerdi. Bütün gruplarda kenara değen nesne sayısı A'da \V{obj.A.all.border}/\V{obj.A.all.n}, B'de \V{obj.B.all.border}/\V{obj.B.all.n}; şekli bozuk diye işaretlenen nesne sayısı A'da \V{obj.A.all.distorted}, B'de \V{obj.B.all.distorted}'dir.
+Kenar kuralı ölçümden önce belirlenmiştir. Görüntü kenarına değen nesne sayıma girer, fakat şekli kesik olduğu için sınıflandırmada geçersizdir. Doluluğu 0.80 altında olan nesne çıkarılmaz, yalnızca işaretlenir; çıkarılması birleşme hatalarını gizlerdi. Bütün gruplarda kenara değen nesne sayısı A'da \V{obj.A.all.border}/\V{obj.A.all.n}, B'de \V{obj.B.all.border}/\V{obj.B.all.n}; şekli bozuk diye işaretlenen nesne sayısı A'da \V{obj.A.all.distorted}, B'de \V{obj.B.all.distorted}'dir.
 
 \subsection{Segmentasyon ve sayım ölçütleri}
 Dice, IoU, kesinlik ve duyarlılık her karede ayrı hesaplanıp ortalanır. Sayım hatası $e=\hat n-n$, TRA maskesindeki benzersiz kimlik sayısına göredir; MAE, RMSE, yanlılık ve tam eşleşme oranı bundan türetilir. Nesne F1 için bir nesne, TRA işaretinin yarısından fazlasını örtüyorsa o çekirdeği saptamış sayılır. Birden fazla işareti örten nesne tek doğru pozitiftir, kalan işaretler birleşme hatasıdır. Süre; ön işleme, tahmin ve son işlemi içerir, eğitim ayrıca verilir.
@@ -87,7 +87,7 @@ F=\frac{(\mu_1-\mu_0)^2}{s_1^2+s_0^2+\varepsilon},\qquad d=\frac{\mu_1-\mu_0}{s_
 \begin{equation}
 s_p=\sqrt{\frac{(n_0-1)s_0^2+(n_1-1)s_1^2}{n_0+n_1-2}},\quad \varepsilon=10^{-12}.
 \end{equation}
-Sütunlar Fisher puanına göre sıralanır. Daha önce seçilmiş bir sütunla mutlak Spearman korelasyonu 0,90 veya üzerinde olan sütun sona ertelenir. Kare düzeyindeki 72 sütun (24 ölçünün ortalaması, standart sapması ve medyanı) için seçim yeniden yapılır.
+Sütunlar Fisher puanına göre sıralanır. Daha önce seçilmiş bir sütunla mutlak Spearman korelasyonu 0.90 veya üzerinde olan sütun sona ertelenir. Kare düzeyindeki 72 sütun (24 ölçünün ortalaması, standart sapması ve medyanı) için seçim yeniden yapılır.
 
 D01--D10, D13, D14 ve D15'te örnek, z puanı uzayında Öklid uzaklığı küçük olan sınıf merkezine atanır; eşitlikte sınıf 0 verilir. D11, en yüksek Fisher puanlı ölçüde iki sınıf ortalamasının ortasını eşik alır. D12, D08--D10 arasından doğrulamada seçilen kuralın çoğunluk oyudur; seçim ölçütü kare düzeyi dengeli doğruluktur, eşitlikte az öznitelikli kural seçilir. Oy eşitliğinde ortalama uzaklığı küçük olan sınıf, o da eşitse sınıf 0 verilir. Geçerli çekirdeği olmayan kare ``karar yok'' diye kaydedilir ve doğrulukta hata sayılır.
 

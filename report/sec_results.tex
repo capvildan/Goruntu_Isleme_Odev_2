@@ -20,7 +20,7 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \begin{table*}[t]\caption{Test segmentasyon ve sayım sonuçları (piksel ölçütleri ST, sayım ve nesne F1 TRA referanslı; kare ortalaması)}\label{tab:seg}\centering
 \nattab{tab_segmentation}\end{table*}
 
-\begin{table}[t]\caption{Testteki kısmi GT/SEG çekirdeklerinde nesne düzeyi başarı (saptanan: en iyi IoU $\geq 0{,}50$)}\label{tab:gtobj}\centering
+\begin{table}[t]\caption{Testteki kısmi GT/SEG çekirdeklerinde nesne düzeyi başarı (saptanan: en iyi IoU $\geq 0.50$)}\label{tab:gtobj}\centering
 \nattab{tab_gt_objects}\end{table}
 
 \begin{figure*}[t]\centering
@@ -29,7 +29,7 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{dice_frames}
-\caption{Test karelerinde ST Dice dağılımı, kare bazlı A--B karşılaştırması ve sayım hatasıyla ilişkisi.}\label{fig:dice}\end{figure*}
+\caption{Test karelerinde Dice, kesinlik ve duyarlılık (ST referansı). Nokta bir kare, çizgi ortalamadır.}\label{fig:dice}\end{figure*}
 
 %YORUM segmentasyon
 
@@ -40,10 +40,6 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{error_types}
 \caption{Testte TRA işaretlerine göre hata türleri (34 kare).}\label{fig:errtypes}\end{figure}
-
-\begin{figure}[t]\centering
-\includegraphics[width=\columnwidth]{timing}
-\caption{Aynı işlemcide (Intel i5-6300U) ortalama ms/kare. U-Net eğitimi dahil değildir.}\label{fig:timing}\end{figure}
 
 \subsection{GLCM ayarı deneyi}
 %YORUM glcm
@@ -65,10 +61,6 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{ranking}
 \caption{İlk 10 özniteliğin iki yöntemdeki sırası.}\label{fig:ranking}\end{figure*}
-
-\begin{figure*}[t]\centering
-\includegraphics[width=\textwidth]{fisher_bars}
-\caption{24 özniteliğin Fisher puanı ve korelasyon nedeniyle ertelenenler.}\label{fig:fisher}\end{figure*}
 
 \begin{figure*}[t]\centering
 \includegraphics[width=.95\textwidth]{correlation}

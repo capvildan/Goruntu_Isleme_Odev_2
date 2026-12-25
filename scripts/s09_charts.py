@@ -611,7 +611,7 @@ def flow():
     pp = lambda p: f"Açma r={p['open_radius']}, delik doldurma\n" + (f"watershed (uzaklık {p['min_distance']})" if p["min_distance"] else "bağlı bileşen (8 komşu)") + f", alan ≥ {p['min_area']}"  # noqa: E731
     gx = f"Gauss {ra['gauss_ksize']}×{ra['gauss_ksize']}" if ra["gauss_ksize"] else "filtre yok"
     L = ["A  /  Klasik yöntem (vize)", f"Histogram eşitleme (256 kutu)\n{gx}", f"Adaptif Gauss eşik\nblok {ra['block_size']}, c = {ra['c']}", pp(pa)]
-    Rr = ["B  /  U-Net", f"Ortak ölçekleme [{c['intensity_range']['lo']}, {c['intensity_range']['hi']}]\n16 yama, 256 × 256", "Tahmin, olasılık ≥ 0,50\ntam kareye birleştirme", pp(pb)]
+    Rr = ["B  /  U-Net", f"Ortak ölçekleme [{c['intensity_range']['lo']}, {c['intensity_range']['hi']}]\n16 yama, 256 × 256", "Tahmin, olasılık ≥ 0.50\ntam kareye birleştirme", pp(pb)]
     common = ["24 öznitelik + çekirdek içi normalize doku", "Geliştirmede Fisher, Spearman ve z-puanı"]
     fig, ax = canvas(viz.TWOCOL, 4.3, 10, 6.4)
     box(ax, 5, 6.1, 9.4, .46, "Sekans 01 ve 02  •  ortak zaman blokları (98 geliştirme, 32 doğrulama, 34 test)  •  ham kareler", NAVY, bold=True)
@@ -658,7 +658,7 @@ def protocol():
             arrow(ax, x - 1.35, 1.35, x - .99, 1.35)
     x = 1.15 + 4.5 * 2.34
     ax.plot([x, x], [.35, 2.3], color="#ec4647", lw=1.3, ls=(0, (4, 3)))
-    ax.text(x, .1, "SHA-256 kilidi: test referansları bu noktadan önce okunmaz", ha="center", fontsize=6.6, color=viz.INK)
+    ax.text(x + 1.9, .1, "SHA-256 kilidi: test ölçütleri bu noktadan önce hesaplanmaz", ha="right", fontsize=6.6, color=viz.INK)
     viz.save(fig, config.DIAGRAMS, "protocol")
 
 

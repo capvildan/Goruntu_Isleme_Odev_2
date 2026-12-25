@@ -34,7 +34,7 @@ def show(ax, a, title=""):
 
 def masks_compare(cfg, seg):
     """R-27: ham, referans ve iki yöntemin son işlem öncesi/sonrası maskeleri; aynı ölçek, tam kare."""
-    fig, axes = plt.subplots(2, 6, figsize=(viz.TWOCOL, 2.65))
+    fig, axes = plt.subplots(2, 6, figsize=(viz.TWOCOL, 2.75))
     chosen = {}
     for i, s in enumerate(config.SEQUENCES):
         q = seg[(seg.split == "test") & (seg.sequence == s)].groupby("frame").dice_st.mean()
@@ -44,13 +44,13 @@ def masks_compare(cfg, seg):
                   raw_mask("B", s, f, cfg), io.read_objects("B", s, f) > 0]
         for ax, p, t in zip(axes[i], panels, (f"Ham, {s}/t{f:03d}", "Referans (ST)", "A, önce", "A, sonra", "B, önce", "B, sonra")):
             show(ax, p, t)
-    fig.tight_layout(w_pad=.3, h_pad=.5)
+    fig.tight_layout(w_pad=.3, h_pad=1.6)
     viz.save(fig, config.PRIVATE, "masks_compare")
     return chosen
 
 
 def overlays(chosen):
-    fig, axes = plt.subplots(2, 3, figsize=(viz.TWOCOL, 4.75))
+    fig, axes = plt.subplots(2, 3, figsize=(viz.TWOCOL, 5.0))
     for i, (s, f) in enumerate(chosen.items()):
         img = io.read_image(s, f)
         show(axes[i, 0], paint(img, io.read_label(s, f, "ST"), "#ffffff", thick=2), f"{s}/t{f:03d}: ST referansı")
@@ -61,7 +61,7 @@ def overlays(chosen):
             for t in np.unique(tra[tra > 0]):
                 r, c = np.nonzero(tra == t)
                 axes[i, j + 1].plot(c.mean(), r.mean(), "+", color=YEL, ms=4, mew=.8)
-    fig.tight_layout(w_pad=.3, h_pad=.5)
+    fig.tight_layout(w_pad=.3, h_pad=1.6)
     viz.save(fig, config.PRIVATE, "overlays")
 
 
@@ -70,12 +70,12 @@ def cleaning(cfg, chosen):
     s, f = "02", chosen["02"]
     img = io.read_image(s, f)
     sl = np.s_[60:420, 180:740]
-    fig, axes = plt.subplots(2, 3, figsize=(viz.TWOCOL, 3.15))
+    fig, axes = plt.subplots(2, 3, figsize=(viz.TWOCOL, 3.35))
     for i, m in enumerate("AB"):
         raw, lab = raw_mask(m, s, f, cfg), io.read_objects(m, s, f)
         show(axes[i, 0], raw[sl], f"{m}: ham maske"); show(axes[i, 1], lab[sl] > 0, f"{m}: temizlenmiş maske")
         show(axes[i, 2], paint(img, lab, viz.METHOD[m])[sl], f"{m}: ayrılmış nesneler")
-    fig.tight_layout(w_pad=.3, h_pad=.5)
+    fig.tight_layout(w_pad=.3, h_pad=1.6)
     viz.save(fig, config.PRIVATE, "cleaning")
 
 
@@ -129,13 +129,13 @@ def error_gallery(run):
 
 
 def preprocessing_example(chosen):
-    fig, axes = plt.subplots(2, 3, figsize=(viz.COL, 2.55))
+    fig, axes = plt.subplots(2, 3, figsize=(viz.COL, 2.75))
     for i, (s, f) in enumerate(chosen.items()):
         img = io.read_image(s, f)
         show(axes[i, 0], rgb(img, (0, 255)), f"{s}: ham (0–255)")
         show(axes[i, 1], rgb(F.preprocess_version(img, "minmax")[0], (0, 1)), "min–maks")
         show(axes[i, 2], rgb(F.preprocess_version(img, "clahe")[0], (0, 1)), "CLAHE")
-    fig.tight_layout(w_pad=.3, h_pad=.5)
+    fig.tight_layout(w_pad=.3, h_pad=1.6)
     viz.save(fig, config.PRIVATE, "preprocessing_example")
 
 

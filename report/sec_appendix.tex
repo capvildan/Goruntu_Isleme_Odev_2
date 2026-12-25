@@ -14,6 +14,10 @@ $v_i$ maske içindeki ham piksel değeri, $N$ piksel sayısı, $p_k$ histogram o
 \nattab{tab_selected}
 \\[2pt]{\footnotesize $\dagger$: korelasyon nedeniyle ertelenmiş, 10 sütuna ulaşılamadığı için geri eklenmiştir.}\end{table*}
 
+\begin{figure*}[!ht]\centering
+\includegraphics[width=\textwidth]{fisher_bars}
+\caption{24 özniteliğin Fisher puanı (geliştirme). Köşeli ayraç, ilk 10 içindeki seçim sırasıdır.}\label{fig:fisher}\end{figure*}
+
 \section{Çalıştırma Kayıtları}
 Her adım zaman damgalı bir klasöre günlük, olay ve iz dosyası yazar. Şekil~\ref{fig:logruns} kayıtlı koşuların süresini, Şekil~\ref{fig:trace} iz kayıtlarından çizilen kare bazlı süreleri gösterir. Aşağıdaki satırlar koşu günlüklerinden alınmıştır.
 
@@ -23,7 +27,11 @@ Her adım zaman damgalı bir klasöre günlük, olay ve iz dosyası yazar. Şeki
 
 \begin{figure*}[!ht]\centering
 \includegraphics[width=\textwidth]{trace_timing}
-\caption{İz kayıtlarından kare bazlı süre.}\label{fig:trace}\end{figure*}
+\caption{İz kayıtlarından kare bazlı işlem süresi ve son işlemin ön plan oranına etkisi.}\label{fig:trace}\end{figure*}
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{timing}
+\caption{Aynı işlemcide (Intel i5-6300U) ortalama ms/kare. U-Net eğitimi dahil değildir.}\label{fig:timing}\end{figure}
 
 \VerbatimInput[fontsize=\tiny,frame=single,framesep=1.5mm,rulecolor=\color{gray}]{generated/log_lock.txt}
 \VerbatimInput[fontsize=\tiny,frame=single,framesep=1.5mm,rulecolor=\color{gray}]{generated/log_eval.txt}
