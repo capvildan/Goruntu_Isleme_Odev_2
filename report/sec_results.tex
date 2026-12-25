@@ -46,7 +46,7 @@ Süre bakımından A, aynı dizüstü işlemcide kare başına \V{seg.A.test.top
 \caption{Testte TRA işaretlerine göre hata türleri (34 kare).}\label{fig:errtypes}\end{figure}
 
 \subsection{GLCM ayarı deneyi}
-Dört ayar, geliştirme karelerinden alınan sabit bir çekirdek alt kümesinde denenmiştir (Tablo~\ref{tab:glcm}, Şekil~\ref{fig:glcm}). Uzaklık 1, iki yöntemde ve iki gri düzey sayısında da uzaklık 2'den daha ayırt edicidir: A'da kontrastın Fisher puanı $L=32$ için \V{glcm.A.32.1.contrast_fisher}'den \V{glcm.A.32.2.contrast_fisher}'ye düşer. Gri düzey sayısının etkisi küçüktür ($L=16$, $d=1$ için \V{glcm.A.16.1.contrast_fisher}). Buna karşılık $L=16$ kullanıldığında A'nın \V{glcm.A.16.1.n} çekirdeğinden yalnız \V{glcm.A.16.1.usable} tanesinde bütün doku ölçüleri tanımlıdır; sönük çekirdekler tek gri düzeye düşer ve korelasyon hesaplanamaz. $L=32$'de böyle bir kayıp yoktur. Ana deneylerde yönergenin verdiği $L=32$, $d=1$ ayarı kullanılmıştır; bu deney o ayarın veriyle de savunulabildiğini gösterir.
+Dört ayar, geliştirme karelerinden alınan sabit bir çekirdek alt kümesinde denenmiştir (Tablo~\ref{tab:glcm}, Şekil~\ref{fig:glcm}). Uzaklık 1, iki yöntemde ve iki gri düzey sayısında da uzaklık 2'den daha ayırt edicidir: A'da kontrastın Fisher puanı $L=32$ için \V{glcm.A.32.1.contrast_fisher}'den \V{glcm.A.32.2.contrast_fisher}'ye düşer. Gri düzey sayısının etkisi küçüktür ($L=16$, $d=1$ için \V{glcm.A.16.1.contrast_fisher}). Buna karşılık $L=16$ kullanıldığında A'nın \V{glcm.A.16.1.n} çekirdeğinden yalnız \V{glcm.A.16.1.usable} tanesinde bütün doku ölçüleri tanımlıdır; sönük çekirdekler tek gri düzeye düşer ve korelasyon hesaplanamaz. $L=32$'de böyle bir kayıp yoktur. Bu nedenle A ve B için ortak öneri $L=32$, $d=1$ ayarıdır: uzaklık 1 daha ayırt edicidir, 32 düzey hiçbir nesneyi kaybettirmez. Ana deneylerde kullanılan ortak ayar da budur.
 \begin{table}[t]\caption{GLCM ayarlarının karşılaştırması (geliştirme alt kümesi). $L$: gri düzey, $d$: uzaklık, K/H: kontrast/homojenlik}\label{tab:glcm}\centering
 \coltab{tab_glcm}\end{table}
 
@@ -97,7 +97,7 @@ Spearman korelasyonu (Şekil~\ref{fig:corr}) doku ölçülerinin kendi içinde v
 \includegraphics[width=\columnwidth]{dimension}
 \caption{Boyuta göre çekirdek düzeyi dengeli doğruluk (D11, D10, D09, D08, D07).}\label{fig:dim}\end{figure}
 
-Tablo~\ref{tab:exp} ve Şekil~\ref{fig:exp} üç sonucu açıkça ortaya koyar.
+Tablo~\ref{tab:exp} ve Şekil~\ref{fig:exp} üç sonucu açıkça ortaya koyar. Boyut sütunu fiilen kullanılan öznitelik sayısıdır ve iki yöntemde farklıysa A / B olarak verilmiştir: A'da çekirdek içi minimum geliştirme kümesinde sabit (sıfır) olduğu için atılmış, D01, D04, D05 ve D07 birer eksik boyutla (\V{A.D01.dim}, \V{A.D04.dim}, \V{A.D05.dim}, \V{A.D07.dim}), D13 ise A'da \V{A.D13.dim}, B'de \V{B.D13.dim} özetle çalışmıştır.
 
 \emph{Tek çekirdek zayıf bir tanıktır.} Çekirdek düzeyindeki on bir deneyde test dengeli doğruluğu A'da \V{A.D02.test.ba} ile \V{A.D10.test.ba}, B'de \V{B.D02.test.ba} ile \V{B.D09.test.ba} arasındadır. Tek gruplar içinde doku en iyisidir (D03: \V{A.D03.test.ba} ve \V{B.D03.test.ba}), parlaklık onu izler (D01: \V{A.D01.test.ba} ve \V{B.D01.test.ba}), şekil ise şans düzeyindedir (D02: \V{A.D02.test.ba} ve \V{B.D02.test.ba}).
 

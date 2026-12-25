@@ -224,7 +224,7 @@ def classification_tables():
         r = [e, "Kare" if d.loc[("A", e, "test")].unit == "kare" else "Çekirdek", d.loc[("A", e, "test")]["dim"]]
         for m in "AB":
             v, t = d.loc[(m, e, "val")], d.loc[(m, e, "test")]
-            if e == "D12":
+            if str(d.loc[('A', e, 'test')]['dim']) != str(d.loc[('B', e, 'test')]['dim']) or e == "D12":
                 r[2] = f"{d.loc[('A', e, 'test')]['dim']} / {d.loc[('B', e, 'test')]['dim']}"
             r += [num(v.balanced_accuracy), num(v.f1), f"{t.n0} / {t.n1}", num(t.accuracy), num(t.balanced_accuracy), num(t.f1)]
         rows.append(r)

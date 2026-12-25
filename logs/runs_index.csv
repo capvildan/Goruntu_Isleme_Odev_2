@@ -15,3 +15,4 @@ run_id,stage,started_at,duration_s,status,git_commit,n_events,n_traces,seed
 20261225-105334_s09_charts,s09_charts,2026-12-25T10:53:34,60.215,ok,ef81066,32,0,31027
 20261225-105439_s10_image_figures,s10_image_figures,2026-12-25T10:54:39,25.09,ok,ef81066,3,0,31027
 20261225-105507_s11_tables,s11_tables,2026-12-25T10:55:07,4.326,ok,ef81066,3,0,31027
+20261225-112947_s11_tables,s11_tables,2026-12-25T11:29:47,4.773,ok,55af589,3,0,31027
