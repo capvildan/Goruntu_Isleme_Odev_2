@@ -1,0 +1,16 @@
+{
+  "created_at": "2026-12-25T10:50:34",
+  "seed": 31027,
+  "files": {
+    "config.json": "ff4c8e582d0cff772648065ec584fc5cbc2aad9e44840fefd639e9f6cc755cd4",
+    "split.csv": "6ca912db0012519e02b76cbe26dbbf5dc794a6bcf16c6624289f3267c99e1d51",
+    "training.csv": "c2e2b114d13ed3fb05809b05f0b67221d28beb36393f9ea1933499b21500d287",
+    "cells.csv": "cdae9e554a6614adee6f9e56a79c3f15a8f5d210db746010952b163caddbcebe",
+    "frames.csv": "bfdcfe9dcadc3e219cda24daa114e98667b20f3eece0e1c798b5231d4f595718",
+    "selection.csv": "505c29989b0eb00c623df127006b7d0c537c193857611b26dd684aef9e1405ae",
+    "predictions.csv": "89c196dc06b005934becb112b546332584c1f622132b85e47b7be77a08887063",
+    "results/classification/preprocessing_predictions.csv": "ccab028ddac171508e1f5acf3a52b141b27195eca1f3b2f68bb0f50e1e83d921",
+    "results/visual_guess/guesses.csv": "613da03b274eaf249ef37a3c80f4a98bb0959615376249b6b381e52445120ecb"
+  },
+  "masks_sha256": "be5f1ed5a254de78519dc54b65d3bda5a8b56eefdc4ad160564b5267f2831b12"
+}

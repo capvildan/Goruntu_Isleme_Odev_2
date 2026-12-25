@@ -1,0 +1,3 @@
+{"ts": "2026-12-25T10:37:57.432", "kind": "run_start", "params": {}}
+{"ts": "2026-12-25T10:38:01.559", "kind": "unet_imported", "best_epoch": 5, "val_dice": 0.9549035010227878, "hardware": {"device": "cuda", "gpu": "Tesla T4", "cpu": "x86_64", "cpu_count": 2, "python": "3.13.18", "torch": "2.14.1+cu130", "cuda": "13.0", "numpy": "2.4.6", "batch": 8, "peak_memory_mb": 962.4, "epochs_run": 10, "training_seconds": 213.9}}
+{"ts": "2026-12-25T10:38:01.559", "kind": "run_end", "status": "ok", "duration_s": 8.449}

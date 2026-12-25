@@ -1,0 +1,14 @@
+{
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "cpu": "x86_64",
+  "cpu_count": 2,
+  "python": "3.13.18",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "numpy": "2.4.6",
+  "batch": 8,
+  "peak_memory_mb": 962.4,
+  "epochs_run": 10,
+  "training_seconds": 213.9
+}

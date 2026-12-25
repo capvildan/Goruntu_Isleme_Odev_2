@@ -116,5 +116,124 @@
         "spurious": 56.0
       }
     }
+  },
+  "unet_training": {
+    "seed": 31027,
+    "patch": 256,
+    "batch": 8,
+    "max_epochs": 30,
+    "patience": 5,
+    "lr": 0.001,
+    "threshold": 0.5,
+    "lo": 0,
+    "hi": 255,
+    "torch": "2.14.1+cu130",
+    "device": "cuda",
+    "best_epoch": 5,
+    "val_dice": 0.9549035010227878,
+    "seconds": 213.9,
+    "epochs_run": 10,
+    "reference": "ST",
+    "loss": "BCEWithLogits + Dice",
+    "optimizer": "Adam",
+    "hardware": {
+      "device": "cuda",
+      "gpu": "Tesla T4",
+      "cpu": "x86_64",
+      "cpu_count": 2,
+      "python": "3.13.18",
+      "torch": "2.14.1+cu130",
+      "cuda": "13.0",
+      "numpy": "2.4.6",
+      "batch": 8,
+      "peak_memory_mb": 962.4,
+      "epochs_run": 10,
+      "training_seconds": 213.9
+    }
+  },
+  "method_B": {
+    "raw": {
+      "source": "colab/binary",
+      "threshold": 0.5
+    },
+    "post": {
+      "open_radius": 1,
+      "min_distance": 25,
+      "smooth_sigma": 2.0,
+      "min_area": 800
+    },
+    "selected_on": "32 doğrulama karesi",
+    "rule": "nesne F1 (TRA) → sayım MAE → ST Dice",
+    "val": {
+      "f1": 0.9678,
+      "f1_01": 0.9962,
+      "f1_02": 0.9394,
+      "mae": 1.5312,
+      "mae_01": 0.1875,
+      "mae_02": 2.875,
+      "rmse": 2.1866,
+      "bias": -1.3438,
+      "dice_st": 0.9626,
+      "merged": 0.0,
+      "missed": 46.0,
+      "split": 0.0,
+      "spurious": 3.0
+    }
+  },
+  "object_rule": {
+    "border": "sayılır, sınıflandırmada valid=0",
+    "distorted_solidity_below": 0.8,
+    "connectivity": 8
+  },
+  "features": {
+    "bins": 256,
+    "levels": 32,
+    "distance": 1,
+    "directions": [
+      0,
+      45,
+      90,
+      135
+    ],
+    "entropy": "log2",
+    "perimeter": "skimage.regionprops.perimeter (4 komşuluklu sınır ağırlıklı kestirim)",
+    "zero_division": "NA",
+    "ddof_pixel": 0,
+    "ddof_fisher": 1,
+    "skew_kurt": "bias=False, fisher=True",
+    "preprocessing": {
+      "minmax": "kare bazlı [0,1]",
+      "clahe": {
+        "clipLimit": 2.0,
+        "tileGridSize": [
+          8,
+          8
+        ]
+      }
+    },
+    "selection": {
+      "epsilon": 1e-12,
+      "spearman_max": 0.9
+    }
+  },
+  "classification": {
+    "rule": "en yakın merkez, Öklid, z-puanı (ddof=0), eşitlikte sınıf 0",
+    "D12_source": {
+      "A": "D10",
+      "B": "D10"
+    },
+    "D11": {
+      "A": {
+        "feature": "tex_dissimilarity",
+        "threshold": 1.1444985652518942,
+        "high_class": 0
+      },
+      "B": {
+        "feature": "tex_dissimilarity",
+        "threshold": 1.2285857144484211,
+        "high_class": 0
+      }
+    },
+    "no_decision": "karar yok"
   }
 }

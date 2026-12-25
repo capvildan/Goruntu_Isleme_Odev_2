@@ -1,0 +1,7 @@
+method,source,dim,val_balanced_accuracy,val_f1,val_coverage,selected
+A,D08,10,1.0,1.0,1.0,0
+A,D09,5,1.0,1.0,1.0,0
+A,D10,3,1.0,1.0,1.0,1
+B,D08,10,1.0,1.0,1.0,0
+B,D09,5,1.0,1.0,1.0,0
+B,D10,3,1.0,1.0,1.0,1

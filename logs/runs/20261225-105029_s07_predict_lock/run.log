@@ -1,0 +1,40 @@
+2026-12-25 10:50:33 | INFO    | Koşu başladı: 20261225-105029_s07_predict_lock (seed=31027, commit=4d794b5)
+2026-12-25 10:50:33 | INFO    | A-D12 kaynağı: D10 (doğrulama BA=1.0000)
+2026-12-25 10:50:34 | INFO    | B-D12 kaynağı: D10 (doğrulama BA=1.0000)
+2026-12-25 10:50:34 | INFO    | Tahmin sayıları:
+split              test  val
+method experiment           
+A      D01          773  761
+       D02          773  761
+       D03          773  761
+       D04          773  761
+       D05          773  761
+       D06          773  761
+       D07          773  761
+       D08          773  761
+       D09          773  761
+       D10          773  761
+       D11          773  761
+       D12           34   32
+       D13           34   32
+       D14           34   32
+       D15          773  761
+       D16           34   32
+B      D01          751  734
+       D02          751  734
+       D03          751  734
+       D04          751  734
+       D05          751  734
+       D06          751  734
+       D07          751  734
+       D08          751  734
+       D09          751  734
+       D10          751  734
+       D11          751  734
+       D12           34   32
+       D13           34   32
+       D14           34   32
+       D15          751  734
+       D16           34   32
+2026-12-25 10:50:35 | INFO    | Kilit manifesti yazıldı: predictions.csv 89c196dc06b00593…  → şimdi BİRİNCİ commit atılmalı
+2026-12-25 10:50:35 | INFO    | Koşu bitti: durum=ok, süre=5.76 s, olay=3, iz=30

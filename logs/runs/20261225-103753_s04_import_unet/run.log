@@ -1,0 +1,4 @@
+2026-12-25 10:37:57 | INFO    | Koşu başladı: 20261225-103753_s04_import_unet (seed=31027, commit=4d794b5)
+2026-12-25 10:37:57 | INFO    | Açıldı: UNet_final_31027.zip
+2026-12-25 10:38:01 | INFO    | Eğitim: 10 epoch, seçilen 5, val ST Dice 0.9549, 213.9 s, Tesla T4
+2026-12-25 10:38:01 | INFO    | Koşu bitti: durum=ok, süre=8.45 s, olay=3, iz=10
