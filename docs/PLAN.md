@@ -52,5 +52,5 @@ Her fazın kabul kriterleri `docs/ACCEPTANCE_CRITERIA.md` içindedir. İşaret: 
 - [x] `main.ipynb` temiz oturumda çalıştı, README, requirements
 - [x] pytest (birim, bütünlük, e2e) yeşil
 - [x] `reviewer.md` maddeleri kanıtla işaretlendi
-- [ ] GitHub deposu ve bağlantı (**kişi onayı**)
+- [x] GitHub deposu ve bağlantı (**kişi onayı**)
 - [x] `Teslimat/` paketi

@@ -7,7 +7,7 @@ En yeni kayıt altta. Faz işaretleri `docs/PLAN.md`, kabul kriterleri `docs/ACC
 |---|---|---|---|
 | 1 | On görsel tahmin (G01–G10: 01 mi, 02 mi?) | Yönerge s.9: sayısal sonuçlardan önce, insan tarafından | geldi (2026-12-25) |
 | 2 | Colab: pilot, ardından `PILOT=False` eğitim; `UNet_final_31027.zip` → `colab/` | Yönerge s.17 | tamam (2026-12-25, kişinin oturumuyla tarayıcıdan çalıştırıldı) |
-| 3 | GitHub deposu ve push onayı | Yönerge s.12, bağlantı raporun ilk sayfasında | **bekleniyor** |
+| 3 | GitHub deposu ve push onayı | Yönerge s.12, bağlantı raporun ilk sayfasında | tamam (2026-12-25, `main` gönderildi) |
 
 ## Kayıtlar
 ### 2026-12-25 · F0–F1
