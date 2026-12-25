@@ -1,0 +1,3 @@
+{"ts": "2026-12-25T10:54:42.683", "kind": "run_start", "params": {}}
+{"ts": "2026-12-25T10:54:47.771", "kind": "chosen_frames", "s01": 0, "s02": 5}
+{"ts": "2026-12-25T10:55:04.313", "kind": "run_end", "status": "ok", "duration_s": 25.09}

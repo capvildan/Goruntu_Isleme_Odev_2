@@ -1,0 +1,11 @@
+method,kind,n,sequence,frame,ident,area
+A,birleşme,5,01,10.0,20.0,5697.0
+A,parçalanma,9,02,2.0,1.0,1421.0
+A,fazladan,22,02,3.0,4.0,2186.0
+A,kaçırma,22,02,10.0,55.0,1020.0
+A,yanlış sınıf (D15),334,01,9.0,20.0,2880.0
+B,birleşme,0,,,,
+B,parçalanma,2,01,9.0,9.0,835.0
+B,fazladan,4,02,14.0,13.0,2181.0
+B,kaçırma,40,02,12.0,58.0,1372.0
+B,yanlış sınıf (D15),342,01,12.0,20.0,3126.0

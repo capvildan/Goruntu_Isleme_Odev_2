@@ -1,0 +1,16 @@
+$ python scripts/s07_predict_lock.py
+10:50:33 | INFO    | Koşu başladı: 20261225-105029_s07_predict_lock (seed=31027, commit=4d794b5)
+10:50:33 | INFO    | A-D12 kaynağı: D10 (doğrulama BA=1.0000)
+10:50:34 | INFO    | B-D12 kaynağı: D10 (doğrulama BA=1.0000)
+10:50:34 | INFO    | Tahmin sayıları:
+split              test  val
+method experiment           
+A      D01          773  761
+       D02          773  761
+       D03          773  761
+       D04          773  761
+       D05          773  761
+       D06          773  761
+...
+10:50:35 | INFO    | Kilit manifesti yazıldı: predictions.csv 89c196dc06b00593…  → şimdi BİRİNCİ 
+10:50:35 | INFO    | Koşu bitti: durum=ok, süre=5.76 s, olay=3, iz=30

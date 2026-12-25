@@ -3,7 +3,7 @@
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{visual_guess}
 \caption{On doğrulama karesinde insan tahmini ve D12 kararları.}\label{fig:guess}\end{figure}
-%YORUM gorsel
+Sayısal sonuçlardan önce, doğrulama bloğundan seçilen ve adları gizlenen on kare için tahmin kaydedilmiştir. Tahminlerin \V{vis.human.right} tanesi doğrudur; A-D12 ve B-D12 on karenin onunu da doğru bilir (Şekil~\ref{fig:guess}). Gözle yapılan dört hatanın ikisi sekans 01, ikisi sekans 02 karesidir ve algoritma bu karelerin hiçbirinde yanılmamıştır. İki sekans çıplak gözle birbirine çok benzer; kare ortalamaları arasındaki fark (\V{mean.01} ve \V{mean.02} gri düzey) ekranda fark edilemeyecek kadar küçüktür ama ölçüm için fazlasıyla yeterlidir. On kare küçük bir örnektir; \%60 ile şans arasındaki fark anlamlı sayılamaz.
 
 \subsection{Kontrol 2: ön işlemenin etkisi}
 \begin{table}[t]\caption{D07'nin üç görüntü sürümündeki sonucu; maskeler sabittir. CLAHE~\cite{zuiderveld1994}: clipLimit 2.0, $8\times8$ bölme}\label{tab:prep}\centering
@@ -14,7 +14,7 @@
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{preprocessing}
 \caption{Ön işleme sürümlerine göre D07 dengeli doğruluğu.}\label{fig:prep}\end{figure}
-%YORUM onisleme
+Maskeler sabit tutulup yalnız görüntü değiştirildiğinde D07'nin test dengeli doğruluğu A'da ham görüntüde \V{prep.A.raw.test.ba}, min--maks ölçeklemede \V{prep.A.minmax.test.ba}, CLAHE'de \V{prep.A.clahe.test.ba}'dir; B'de sırasıyla \V{prep.B.raw.test.ba}, \V{prep.B.minmax.test.ba} ve \V{prep.B.clahe.test.ba} (Tablo~\ref{tab:prep}, Şekil~\ref{fig:prep}). İki ön işleme de kare bazlıdır ve mutlak parlaklık ölçeğini siler; yoğunluk ölçülerini ve ortak aralıkta hesaplanan dokuyu değiştirir, şekil ölçülerine dokunmaz. Beş ile sekiz puan arasındaki kayıp, çekirdek düzeyindeki ayrımın bir bölümünün mutlak parlaklığa dayandığını D15'ten bağımsız bir yoldan doğrular. CLAHE'nin yerel kontrastı artırması görüntüyü göze daha okunur yapar (Şekil~\ref{fig:prepex}) ama sınıflandırmaya yardım etmez.
 
 \subsection{Kontrol 3: sınır hatasının etkisi}
 \begin{table}[t]\caption{Aynı GT çekirdeklerinde ölçülerin GT'ye göre ortalama mutlak farkı}\label{tab:boundary}\centering
@@ -22,19 +22,27 @@
 \begin{figure}[t]\centering
 \includegraphics[width=\columnwidth]{boundary}
 \caption{Ölçülerin GT'ye göre göreli mutlak farkı.}\label{fig:boundary}\end{figure}
-%YORUM sinir
+İki yöntemin ve GT'nin ortak bulduğu \V{bnd.test.n} test çekirdeğinde aynı ölçüler üç maskeyle hesaplanmıştır (Tablo~\ref{tab:boundary}, Şekil~\ref{fig:boundary}). En çok etkilenen ölçü alandır: medyan göreli fark A'da \%\V{bnd.test.A.shp_area.rel}, B'de \%\V{bnd.test.B.shp_area.rel}'dır ve iki yöntem de çekirdeği GT'den büyük çizer (yanlılık \V{bnd.test.A.shp_area.bias} ve \V{bnd.test.B.shp_area.bias} piksel). Çevre onu izler (\%\V{bnd.test.A.shp_perimeter.rel} ve \%\V{bnd.test.B.shp_perimeter.rel}). Sınır dışarı taşınca maskeye zemin pikselleri girer; ortalama yoğunluk ve kontrast bu yüzden düşer (A'da \%\V{bnd.test.A.int_mean.rel} ve \%\V{bnd.test.A.tex_contrast.rel}). Entropi en dayanıklı ölçüdür (\%1'in altında). B her ölçüde GT'ye daha yakındır; ortalama IoU A'da \V{bnd.test.A.iou}, B'de \V{bnd.test.B.iou}'dir. Bu farklar sınıf ortalamaları arasındaki farktan küçüktür, yine de A'nın şekil ölçülerinde seçimin neden daha oynak olduğunu açıklar.
 
 \subsection{Hata galerisi}
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{error_gallery}
 \caption{Testte gözlenen her hata türü için bir örnek. Segmentasyon hatalarında alanı medyana en yakın, sınıflandırmada merkez uzaklığı farkı en büyük yanlış örnek seçilmiştir.}\label{fig:gallery}\end{figure*}
-%YORUM galeri
+Şekil~\ref{fig:gallery} testte görülen hata türlerinden birer örnek verir. A'nın beş birleşmesinin hepsi sekans 01'de, dokuz bölünmesinin hepsi sekans 02'dedir; birleşme birbirine değen çekirdeklerde, bölünme düzgün olmayan biçimli çekirdeklerde ortaya çıkar. B'nin hataları neredeyse yalnız kaçırmadır ve sekans 02'de toplanır. Sınıflandırma örnekleri, kendi sekansının merkezinden en uzağa düşen çekirdeklerdir; bunlar görsel olarak da öteki sekansın tipik çekirdeğine benzer.
 
 \subsection{Araştırma soruları}
-%YORUM sorular
+\textbf{1. Hangi yöntem daha başarılı, daha iyi maske daha iyi tahmin verdi mi?} Dice bakımından B (\V{seg.B.test.toplam.dice_st}, A'da \V{seg.A.test.toplam.dice_st}), sayım hatası bakımından A (\V{seg.A.test.toplam.mae}, B'de \V{seg.B.test.toplam.mae} çekirdek) daha iyidir. Daha iyi maske daha iyi sekans tahmini getirmemiştir: çekirdek düzeyinde A çoğu deneyde B'nin üstündedir (D07: \V{A.D07.test.ba} ve \V{B.D07.test.ba}; D10: \V{A.D10.test.ba} ve \V{B.D10.test.ba}), kare düzeyinde ikisi eşittir. B2 de aynı yöne işaret eder: ortak \V{b2.n_common} GT çekirdeğinin \V{b2.both_correct}'ünde iki yöntem de doğru, \V{b2.both_wrong}'sinde ikisi de yanlıştır; yalnız üçünde ayrılırlar. Kararı maske değil çekirdeğin kendisi belirler. Sekans 02'nin 2. test karesi iyi bir örnektir: iki yöntem de 23 nesne bulur, D12 ikisinde de doğru karar verir, D16 ise A'da \V{vote.n0}'e \V{vote.n1} eşitlikle yanılır, B'de 11'e 12 ile kıl payı doğru çıkar. Fark maskenin kalitesinden değil, tek bir sınır çekirdeğinin oyundan gelir.
+
+\textbf{2. Hangi grup en ayırt ediciydi, boyut ne değiştirdi?} Tek grup olarak doku (D03), tek ölçü olarak GLCM farklılığı. Tek eşik (D11) A'da \V{A.D11.test.ba}, üç öznitelik (D10) \V{A.D10.test.ba}, bütün öznitelikler (D07) \V{A.D07.test.ba} verir; B'de sıra \V{B.D11.test.ba}, \V{B.D10.test.ba}, \V{B.D07.test.ba}'dır. Az ama seçilmiş öznitelik, hepsini kullanmaktan iyidir. A ve B ilk 10'da \V{sel.cell.common} özniteliği paylaşır, ilk 3'te yalnız birini; A şekle, B dağılım ölçülerine yönelir.
+
+\textbf{3. Tek çekirdek ile kare kararı nasıl ayrıştı?} En iyi çekirdek deneyi \V{A.D10.test.ba}'te kalırken parlaklık içeren üç kare deneyi 1.000 verir. Kare başına yaklaşık 23 çekirdeğin birleştirilmesi, tek tek zayıf ama aynı yöne eğilimli kanıtları kesin karara çevirir. Çoğunluk oyu (D12) ile istatistiksel özetler (D13, D14) bu veride ayırt edilemez; üçü de hatasızdır. Fark D16'da görünür: oylar yanlı olduğunda oylama \V{A.D16.test.ba} ve \V{B.D16.test.ba}'e düşer. Özetler dağılımın biçimini de taşıdığı için ilke olarak daha dayanıklıdır, ama bunu bu test kümesi kanıtlayamaz.
+
+\textbf{4. Ön işleme ve sınır neyi değiştirdi, dış etkenler ne olabilir?} Kare bazlı ölçekleme ve CLAHE yoğunluk ve ortak aralıklı doku ölçülerini değiştirip D07'yi beş ile sekiz puan düşürür. Sınır hatası en çok alan ve çevreyi, en az entropiyi etkiler. B3 asıl uyarıyı verir: hiçbir çekirdek bilgisi kullanmadan, yalnız kare ortalama yoğunluğu testte \V{b3.full.test.ba}, yalnız arka plan ölçüleri \V{b3.bg.test.ba} dengeli doğruluk verir. Sekansları ayıran şey büyük olasılıkla çekirdek morfolojisi değil, kayıt koşullarıdır: pozlama süresi, lamba gücü, boyama yoğunluğu veya zemin floresansı. Zaman da bir etkendir; test bloğu geliştirmeye en uzak bloktur ve çekirdek deneylerinin çoğunda sonuç doğrulamadan düşüktür.
+
+\textbf{5. Görsel tahminle algoritma hataları örtüştü mü, yeni veri nasıl toplanmalı?} Örtüşmedi; gözle yanılınan dört karede D12 doğrudur ve D12'nin hiç hatası yoktur. İki sekans, iki ayrı kayıttır; sınıf ile kayıt tümüyle karışmıştır. Sonucu sınamak için her koşuldan birden çok bağımsız kayıt, farklı günlerde ve mümkünse farklı pozlama ayarlarıyla toplanmalı, bölme kare bazında değil kayıt bazında yapılmalı, zemin ve düz alan düzeltmesi için boş kareler kaydedilmeli ve bir alt küme uzmanca tam olarak çizilmelidir. Ancak o zaman öğrenilen kuralın sekansı mı yoksa biyolojik durumu mu tanıdığı anlaşılabilir.
 
 \subsection{Sınırlılıklar}
-%YORUM sinirlilik
+Veri iki sekanstan ibarettir ve her sınıf tek bir kayıttır; bulgular başka kayıtlara genellenemez. Piksel ölçütleri gümüş standart ST'ye göredir; testte uzman çizimi yalnız \V{bnd.count.test.gt} çekirdek içerir ve tam açıklamalı test karesi yoktur. Test kümesi sınıf başına 17 karedir, kare deneylerinde tek hata 2.9 puandır. U-Net tek bir tohumla bir kez eğitilmiştir; tohumlar arası değişkenlik ölçülmemiştir. A'nın doğrulamada seçilen bazı parametreleri bir kez genişletilen ızgaranın hâlâ kenarındadır; arama bilinçli olarak orada durdurulmuştur. Aynı hücreler bloklar arasında izlenmeye devam eder (bkz.\ B4), bu yüzden bloklar tam bağımsız değildir. B1 ve B2 birkaç on çekirdeğe dayanır.
 
 \section{İsteğe Bağlı Deneyler}
 Bu bölüm 32 ana deneyin dışındadır.
@@ -49,10 +57,18 @@ Bu bölüm 32 ana deneyin dışındadır.
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{bonuses}
 \caption{Bonus deneylerinin özeti.}\label{fig:bonus}\end{figure*}
-%YORUM bonus
+\textbf{B1.} Açıklamalı GT çekirdeklerinde D07, yalnız bu çekirdeklerle yeniden kurulmuş ve üç maskeyle ölçülmüştür (Tablo~\ref{tab:b1}). GT maskesiyle dengeli doğruluk \V{b1.GT.balanced_accuracy}, A ile \V{b1.A.balanced_accuracy}, B ile \V{b1.B.balanced_accuracy}'tür. Kusursuz maske bir üst sınır getirmez; sınır hatası bu görevde belirleyici değildir. Geliştirme tarafında sınıf 01'den yalnız \V{b1.GT.dev_nuclei_01}, sınıf 02'den \V{b1.GT.dev_nuclei_02} çekirdek bulunduğu için sonuç dikkatle okunmalıdır.
+
+\textbf{B2.} Ana D07 modeli bütün test nesnelerinde A'da \V{b2.A.all.ba}, B'de \V{b2.B.all.ba} verirken ortak \V{b2.n_common} GT çekirdeğinde \V{b2.A.common.ba} ve \V{b2.B.common.ba}'e düşer (Tablo~\ref{tab:b2}). Şansın altındaki bu değer, uzmanların çizmek için seçtiği çekirdeklerin rastgele bir örnek olmadığını ve örneğin küçüklüğünü yansıtır. İki yöntem \V{b2.n_common} çekirdeğin 30'unda aynı kararı verir.
+
+\textbf{B3.} Kare ortalama yoğunluğu tek başına doğrulamada ve testte 1.000, çekirdeklerin dışındaki zeminden alınan ölçüler testte \V{b3.bg.test.ba} verir (Tablo~\ref{tab:b3}). D13'ün 1.000'lik sonucu bu yüzden çekirdek özelliklerinin değil, kayıt parlaklığının başarısıdır. Zeminin sekans bilgisi taşıması; pozlama ve kazanç farkı, odak dışı floresans, ortamın kendi ışıması ve kamera taban düzeyi ile açıklanabilir.
+
+\textbf{B4.} Test izlerinin sekans 01'de \%\V{b4.01.pct}'si, sekans 02'de \%\V{b4.02.pct}'sı geliştirme bloğunda da görülür. Bu izler çıkarıldığında D07 düşmez, yükselir: A'da \V{b4.A.all.ba}'ten \V{b4.A.new.ba}'e, B'de \V{b4.B.all.ba}'ten \V{b4.B.new.ba}'e (Tablo~\ref{tab:b4}, Şekil~\ref{fig:bonus}). Model hücreleri ezberleyerek kazanmamaktadır. Kalan örnek küçüktür (A'da \V{b4.A.new.n0} ve \V{b4.A.new.n1} çekirdek) ve çoğu sekans 02'dendir.
 
 \section{Sonuç}
-%YORUM sonuc
+İlk soruya yanıt hayırdır: tek bir çekirdekten sekansı bulmak güvenilir değildir. En iyi çekirdek kuralı testte \V{A.D10.test.ba} dengeli doğruluk verir ve parlaklık etkisi azaltıldığında (D15) sonuç \V{A.D15.test.ba} ve \V{B.D15.test.ba} ile şans düzeyine iner. İkinci soruya yanıt evettir, ama bir kayıtla: karedeki çekirdekler birlikte değerlendirildiğinde karar iki yöntemde de hatasızdır, ne var ki aynı sonucu çekirdeklere hiç bakmadan kare ortalama yoğunluğu da verir. Bu veride öğrenilen şey çekirdek morfolojisi değil, kaydın parlaklığıdır.
+
+U-Net daha iyi maske üretir (Dice \V{seg.B.test.toplam.dice_st}, klasik yöntemde \V{seg.A.test.toplam.dice_st}), klasik yöntem ise sönük çekirdekleri daha az kaçırır ve daha doğru sayar. Maske kalitesindeki fark sınıflandırmaya yansımaz. Az sayıda seçilmiş öznitelik, hepsini kullanmaktan iyidir; çoğunluk oyu yalnızca oylar yansız olduğunda işe yarar. Asıl eksik veridir: sonucun biyolojik bir fark gösterdiğini söyleyebilmek için sınıf başına birden çok bağımsız kayıt gerekir.
 
 \section*{Haricî Kod ve Araçlar}
 U-Net mimarisi, eğitim döngüsü ve yama işlemleri ders başlangıç defterinden alınmıştır. Klasik operatörler ara sınav projesindeki kendi kodumdur. NumPy, SciPy~\cite{scipy}, scikit-image~\cite{scikitimage}, OpenCV (CLAHE), pandas, Matplotlib ve PyTorch~\cite{pytorch} kullanılmıştır. Kodun yazımında ve raporun hazırlanmasında yapay zekâ destekli bir kodlama aracından yararlanılmıştır.

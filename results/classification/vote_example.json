@@ -1,0 +1,21 @@
+{
+ "method":"A",
+ "experiment":"D16",
+ "split":"test",
+ "unit":"kare",
+ "sample_id":"A\/02\/002",
+ "sequence":"02",
+ "frame":2,
+ "object_id":null,
+ "true_class":1,
+ "pred_class":0,
+ "dim":"D15",
+ "d0":null,
+ "d1":null,
+ "n0":11.0,
+ "n1":11.0,
+ "mean_d0":3.5530518,
+ "mean_d1":3.5641848,
+ "reason":"oy eşitliği: ortalama uzaklık",
+ "margin":0.0
+}

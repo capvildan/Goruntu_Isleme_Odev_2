@@ -1,5 +1,5 @@
 \begin{abstract}
-Sonuçlardan sonra yazılacak.
+Bu çalışma, Fluo-N2DH-GOWT1 veri kümesinin iki sekansını ayırt etmeyi iki düzeyde inceler: tek çekirdek ve bütün kare. Ara sınavda geliştirilen klasik hat (A) ile sıfırdan eğitilen bir U-Net (B) aynı karelerde çalıştırılmış, maskelerden 24 yoğunluk, şekil ve doku özniteliği çıkarılmış ve en yakın merkez kuralıyla 32 deney yapılmıştır. Ayarlar yalnız geliştirme ve doğrulama bloklarında seçilmiş, test tahminleri ölçütlerden önce kilitlenmiştir. Testte U-Net daha yüksek Dice (\V{seg.B.test.toplam.dice_st}, A'da \V{seg.A.test.toplam.dice_st}), klasik yöntem daha düşük sayım hatası (\V{seg.A.test.toplam.mae}, B'de \V{seg.B.test.toplam.mae} çekirdek) verir. Çekirdek düzeyinde dengeli doğruluk en çok \V{A.D10.test.ba}'tür ve her çekirdeğin parlaklık aralığı eşitlendiğinde \V{A.D15.test.ba} (A) ve \V{B.D15.test.ba}'ye (B) iner. Kare düzeyinde çoğunluk oyu ve istatistiksel özetler iki yöntemde de 1.000 verir; ancak aynı sonuca yalnız kare ortalama yoğunluğuyla da ulaşılır. Bulgular, sekansların çekirdek morfolojisinden çok kayıt parlaklığıyla ayrıldığını gösterir.
 \end{abstract}
 \begin{IEEEkeywords}
 çekirdek segmentasyonu, U-Net, öznitelik mühendisliği, GLCM, en yakın merkez sınıflandırıcı, floresan mikroskopi

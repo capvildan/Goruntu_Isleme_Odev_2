@@ -31,7 +31,11 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \includegraphics[width=\textwidth]{dice_frames}
 \caption{Test karelerinde Dice, kesinlik ve duyarlılık (ST referansı). Nokta bir kare, çizgi ortalamadır.}\label{fig:dice}\end{figure*}
 
-%YORUM segmentasyon
+Tablo~\ref{tab:seg} ve Şekil~\ref{fig:dice} piksel düzeyinde B'nin üstün olduğunu gösterir: test Dice değeri A'da \V{seg.A.test.toplam.dice_st}, B'de \V{seg.B.test.toplam.dice_st}; IoU sırasıyla \V{seg.A.test.toplam.iou_st} ve \V{seg.B.test.toplam.iou_st}'tür. Fark kesinlikten gelir. A'nın duyarlılığı \V{seg.A.test.toplam.recall_st}, kesinliği \V{seg.A.test.toplam.precision_st}'tür; yani A çekirdeği kaçırmaz ama sınırı dışarı taşırır. B'de iki ölçü dengelidir (\V{seg.B.test.toplam.precision_st} ve \V{seg.B.test.toplam.recall_st}). Son işlemin katkısı iki yöntemde çok farklıdır: A'nın ham maskesi \V{seg.A.test.toplam.dice_st_raw} Dice verirken temizlikten sonra \V{seg.A.test.toplam.dice_st}'ye çıkar, B'de ise \V{seg.B.test.toplam.dice_st_raw}'den \V{seg.B.test.toplam.dice_st}'ye yalnızca hafifçe yükselir (Şekil~\ref{fig:cleaning}).
+
+Sayımda sıra değişir. Kare başına ortalama mutlak hata A'da \V{seg.A.test.toplam.mae}, B'de \V{seg.B.test.toplam.mae} çekirdektir; yanlılık A'da \V{seg.A.test.toplam.bias}, B'de \V{seg.B.test.toplam.bias}'dır (Şekil~\ref{fig:counts}). B sekans 01'de 17 karenin hepsinde doğru sayıyı bulur, sekans 02'de ise her karede ortalama iki çekirdek eksik sayar. Şekil~\ref{fig:errtypes} nedenini gösterir: B'nin \V{err.B.miss} kaçırmasının \V{seg.B.test.02.missed} tanesi sekans 02'dedir; bunlar büyük olasılıkla eğitim referansı ST'de de zayıf kalan sönük çekirdeklerdir. A aynı sekansta \V{seg.A.test.02.missed} çekirdek kaçırır, ayrıca \V{err.A.extra} sahte nesne, \V{err.A.split} bölünme ve \V{err.A.merge} birleşme üretir. Nesne F1 değerleri bu yüzden birbirine yakındır (\V{seg.A.test.toplam.object_f1} ve \V{seg.B.test.toplam.object_f1}). Uzman çizimli \V{bnd.count.test.gt} test çekirdeğinde B \%95'ini, A \%85'ini IoU $\geq 0.50$ ile bulur (Tablo~\ref{tab:gtobj}); testte tam açıklamalı kare olmadığı için GT'ye göre kare düzeyi Dice verilememiştir.
+
+Süre bakımından A, aynı dizüstü işlemcide kare başına \V{seg.A.test.toplam.ms_total} ms, B \V{seg.B.test.toplam.ms_total} ms sürer; B'nin ağ çıkarımı Colab GPU'sunda \V{unet.gpums} ms'dir.
 
 \begin{figure*}[t]\centering
 \includegraphics[width=\textwidth]{cleaning}
@@ -42,7 +46,7 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \caption{Testte TRA işaretlerine göre hata türleri (34 kare).}\label{fig:errtypes}\end{figure}
 
 \subsection{GLCM ayarı deneyi}
-%YORUM glcm
+Dört ayar, geliştirme karelerinden alınan sabit bir çekirdek alt kümesinde denenmiştir (Tablo~\ref{tab:glcm}, Şekil~\ref{fig:glcm}). Uzaklık 1, iki yöntemde ve iki gri düzey sayısında da uzaklık 2'den daha ayırt edicidir: A'da kontrastın Fisher puanı $L=32$ için \V{glcm.A.32.1.contrast_fisher}'den \V{glcm.A.32.2.contrast_fisher}'ye düşer. Gri düzey sayısının etkisi küçüktür ($L=16$, $d=1$ için \V{glcm.A.16.1.contrast_fisher}). Buna karşılık $L=16$ kullanıldığında A'nın \V{glcm.A.16.1.n} çekirdeğinden yalnız \V{glcm.A.16.1.usable} tanesinde bütün doku ölçüleri tanımlıdır; sönük çekirdekler tek gri düzeye düşer ve korelasyon hesaplanamaz. $L=32$'de böyle bir kayıp yoktur. Ana deneylerde yönergenin verdiği $L=32$, $d=1$ ayarı kullanılmıştır; bu deney o ayarın veriyle de savunulabildiğini gösterir.
 \begin{table}[t]\caption{GLCM ayarlarının karşılaştırması (geliştirme alt kümesi). $L$: gri düzey, $d$: uzaklık, K/H: kontrast/homojenlik}\label{tab:glcm}\centering
 \coltab{tab_glcm}\end{table}
 
@@ -70,7 +74,9 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \includegraphics[width=\textwidth]{scatter_pair}
 \caption{Tek başına zayıf iki özniteliğin birlikte sağladığı ayrım (geliştirme).}\label{fig:scatter}\end{figure*}
 
-%YORUM secim
+Geliştirme çekirdeklerinde en yüksek Fisher puanı iki yöntemde de GLCM farklılığına aittir (Tablo~\ref{tab:sep}, Şekil~\ref{fig:ranking}); A'da sekans 01 için ortalaması \V{feat.A.tex_dissimilarity.m0}, sekans 02 için \V{feat.A.tex_dissimilarity.m1}'dir. Birbirine çok bağlı ölçüler elendikten sonra seçilen listede sonraki sıralar ayrışır: A'da şekil ölçüleri (\V{sel.cell.A.2}, \V{sel.cell.A.3}), B'de birinci derece dağılım ölçüleri (\V{sel.cell.B.2}, \V{sel.cell.B.3}) gelir. İlk 10 özniteliğin \V{sel.cell.common} tanesi, ilk 5'in \V{sel.cell.common5} tanesi, ilk 3'ün ise yalnız \V{sel.cell.common3} tanesi ortaktır. Maske değişince liste büyük ölçüde korunur ama en üst sıralar korunmaz.
+
+Spearman korelasyonu (Şekil~\ref{fig:corr}) doku ölçülerinin kendi içinde ve parlaklık ölçüleriyle güçlü bağlı olduğunu gösterir. $|\rho|\geq 0.90$ kuralı A'da \V{sel.cell.A.deferred}, B'de \V{sel.cell.B.deferred} adayı sıranın sonuna itmiştir. Şekil~\ref{fig:dist} sınıf dağılımlarının her öznitelikte geniş ölçüde örtüştüğünü, Şekil~\ref{fig:scatter} ise iki zayıf ölçünün birlikte daha iyi bir sınır verebildiğini gösterir.
 
 \subsection{32 ana deney}
 \begin{table*}[t]\caption{32 ana deneyin doğrulama ve test sonuçları. DD: dengeli doğruluk. $n_0/n_1$: test örnek sayıları}\label{tab:exp}\centering
@@ -91,7 +97,15 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \includegraphics[width=\columnwidth]{dimension}
 \caption{Boyuta göre çekirdek düzeyi dengeli doğruluk (D11, D10, D09, D08, D07).}\label{fig:dim}\end{figure}
 
-%YORUM deneyler
+Tablo~\ref{tab:exp} ve Şekil~\ref{fig:exp} üç sonucu açıkça ortaya koyar.
+
+\emph{Tek çekirdek zayıf bir tanıktır.} Çekirdek düzeyindeki on bir deneyde test dengeli doğruluğu A'da \V{A.D02.test.ba} ile \V{A.D10.test.ba}, B'de \V{B.D02.test.ba} ile \V{B.D09.test.ba} arasındadır. Tek gruplar içinde doku en iyisidir (D03: \V{A.D03.test.ba} ve \V{B.D03.test.ba}), parlaklık onu izler (D01: \V{A.D01.test.ba} ve \V{B.D01.test.ba}), şekil ise şans düzeyindedir (D02: \V{A.D02.test.ba} ve \V{B.D02.test.ba}).
+
+\emph{Daha çok öznitelik daha iyi sonuç vermez.} Tek eşikli D11, A'da \V{A.D11.test.ba}, üç öznitelikli D10 \V{A.D10.test.ba}, bütün özniteliklerin kullanıldığı D07 ise \V{A.D07.test.ba} verir (Şekil~\ref{fig:dim}). En yakın merkez kuralı bütün boyutlara eşit ağırlık verir; ayırt etmeyen şekil ölçüleri eklendikçe uzaklık gürültüyle dolar. B'de en iyi çekirdek sonuçları beş ve on öznitelikle alınır (D09: \V{B.D09.test.ba}, D08: \V{B.D08.test.ba}).
+
+\emph{Kare düzeyinde karar hatasızdır.} D12, D13 ve D14 iki yöntemde de doğrulamada ve testte 1.000 dengeli doğruluk verir; hiçbir kare ``karar yok'' olarak kalmamıştır (Şekil~\ref{fig:conf}). D12 için D08, D09 ve D10 doğrulamada eşit çıktığından en az öznitelikli D10 seçilmiştir (Tablo~\ref{tab:d12}). Testte her sınıftan 17 kare vardır; tek bir yanlış kare dengeli doğruluğu 2.9 puan düşürürdü, bu yüzden üç kare deneyi arasında sıralama yapılamaz.
+
+Doğrulama ile test arasındaki fark çekirdek deneylerinde çoğunlukla birkaç puandır ve deneylerin çoğunda test daha düşüktür. Test bloğu (0--16) geliştirme bloğuna (43--91) zamanda en uzak olandır; bu, ölçülerin kayıt boyunca kaydığına işaret eder.
 
 \subsection{D15: parlaklık etkisi azaltıldığında}
 \begin{table*}[t]\caption{Aynı çekirdeklerde D06, D07 ve D15}\label{tab:d15}\centering
@@ -101,7 +115,11 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \includegraphics[width=\textwidth]{d15_comparison}
 \caption{D06, D07 ve D15'in dengeli doğruluğu.}\label{fig:d15}\end{figure*}
 
-%YORUM d15
+Aynı çekirdeklerde üç deney Tablo~\ref{tab:d15} ve Şekil~\ref{fig:d15}'te yan yana verilmiştir. Çekirdek içi aralıkla yeniden ölçülen doku, ortak aralıklı dokunun yerini aldığında dengeli doğruluk düşer: D15 $-$ D06 farkı A'da doğrulamada \V{A.val.d15d06}, testte \V{A.test.d15d06}; B'de \V{B.val.d15d06} ve \V{B.test.d15d06} yüzde puandır. Testte D15 A'da \V{A.D15.test.ba}, B'de \V{B.D15.test.ba} ile şans düzeyine yaklaşır. Demek ki D06'daki doku bilgisinin önemli bir kısmı gerçek desen değil, parlaklık genliğidir: ortak aralıkta parlak bir çekirdeğin komşu pikselleri arasındaki gri düzey farkı kendiliğinden büyük çıkar.
+
+Birinci derece ölçülerin katkısı ise beklenenin tersinedir. D07 $-$ D06 farkı A'da doğrulamada \V{A.val.d07d06}, testte \V{A.test.d07d06}; B'de \V{B.val.d07d06} ve \V{B.test.d07d06} puandır. Parlaklık ölçülerini eklemek çekirdek düzeyinde kazandırmaz, testte kaybettirir. Tek bir çekirdeğin parlaklığı sekansı ele vermez, çünkü iki sekansta da parlak ve sönük çekirdekler bir aradadır; fark ancak karedeki bütün çekirdekler özetlendiğinde belirginleşir.
+
+Normalizasyon parlaklığı tümüyle silmez. Sönük bir çekirdekte $M-m$ küçüktür, 32 düzeye açıldığında foton gürültüsü iri taneli bir desen gibi görünür; kuantalama basamakları belirginleşir; maske sınırı arka plan piksellerini içeriyorsa $m$ çekirdeğin değil zeminin değeridir. Bu üç yol da parlaklık bilgisinin bir kısmını dokuya geri taşır. D15'in şansın biraz üstünde kalması bu yüzden tek başına ``şekil ve doku ayırt ediyor'' diye okunmamalıdır.
 
 \subsection{D16: çekirdek oylarıyla kare kararı}
 \begin{figure*}[t]\centering
@@ -112,4 +130,6 @@ Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.e
 \includegraphics[width=\columnwidth]{vote_example}
 \caption{Oy farkı oransal olarak en küçük test karesi. Sınır rengi çekirdeğin D15 oyunu gösterir.}\label{fig:voteex}\end{figure}
 
-%YORUM d16
+D15 oyları kare içinde toplandığında doğrulamada A \V{A.D16.val.ba}, B \V{B.D16.val.ba} dengeli doğruluğa ulaşır, testte ise \V{A.D16.test.ba} ve \V{B.D16.test.ba}'e düşer. Hata tek yönlüdür: iki yöntem de sekans 01'in 17 test karesinin hepsini doğru bilir, sekans 02'nin 17 karesinden A yalnız \V{A.D16.test.c11}, B \V{B.D16.test.c11} tanesini bilir (Şekil~\ref{fig:votes}). D15 çekirdek oyları testte sınıf 01'e yatkındır (A'da sınıf 01 duyarlılığı \V{A.D15.test.r0}, sınıf 02 duyarlılığı \V{A.D15.test.rec}); oylama bu yanlılığı düzeltmez, büyütür. Çoğunluk oyu ancak tek tek oylar şanstan iyi ve yansız olduğunda işe yarar.
+
+Şekil~\ref{fig:voteex} en yakın sonuçlu kareyi gösterir (\V{vote.id}). Oylar \V{vote.n0}'e \V{vote.n1} eşittir, ortalama uzaklıklar \V{vote.d0} ve \V{vote.d1}'dır ve kural kareyi yanlış olarak sekans \V{vote.pred}'e verir. Aynı karede parlaklık içeren D12 oyları \V{vote.d12n0}'e \V{vote.d12n1} ile doğru karara varır. Testte oy eşitliği A'da \V{A.D16.ties}, B'de \V{B.D16.ties} karede görülmüştür.

@@ -1,0 +1,16 @@
+2026-12-25 10:54:42 | INFO    | Koşu başladı: 20261225-105439_s10_image_figures (seed=31027, commit=ef81066)
+2026-12-25 10:54:57 | INFO    | Hata galerisi:
+  method                kind    n sequence  frame  ident    area
+0      A            birleşme    5       01   10.0   20.0  5697.0
+1      A          parçalanma    9       02    2.0    1.0  1421.0
+2      A            fazladan   22       02    3.0    4.0  2186.0
+3      A             kaçırma   22       02   10.0   55.0  1020.0
+4      A  yanlış sınıf (D15)  334       01    9.0   20.0  2880.0
+5      B            birleşme    0      NaN    NaN    NaN     NaN
+6      B          parçalanma    2       01    9.0    9.0   835.0
+7      B            fazladan    4       02   14.0   13.0  2181.0
+8      B             kaçırma   40       02   12.0   58.0  1372.0
+9      B  yanlış sınıf (D15)  342       01   12.0   20.0  3126.0
+2026-12-25 10:55:04 | INFO    | Oylama örneği: {'method': 'A', 'experiment': 'D16', 'split': 'test', 'unit': 'kare', 'sample_id': 'A/02/002', 'sequence': '02', 'frame': 2, 'object_id': nan, 'true_class': 1, 'pred_class': 0, 'dim': 'D15', 'd0': nan, 'd1': nan, 'n0': 11.0, 'n1': 11.0, 'mean_d0': 3.5530518, 'mean_d1': 3.5641848, 'reason': 'oy eşitliği: ortalama uzaklık', 'margin': 0.0}
+2026-12-25 10:55:04 | INFO    | Özel şekiller figures/private altına yazıldı
+2026-12-25 10:55:04 | INFO    | Koşu bitti: durum=ok, süre=25.09 s, olay=3, iz=0

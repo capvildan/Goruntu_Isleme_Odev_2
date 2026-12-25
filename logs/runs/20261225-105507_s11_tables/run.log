@@ -1,0 +1,3 @@
+2026-12-25 10:55:11 | INFO    | Koşu başladı: 20261225-105507_s11_tables (seed=31027, commit=ef81066)
+2026-12-25 10:55:12 | INFO    | 2291 değer, 18 tablo yazıldı; commit'ler e40a54fdd3 → ef81066b8b
+2026-12-25 10:55:12 | INFO    | Koşu bitti: durum=ok, süre=4.33 s, olay=3, iz=0

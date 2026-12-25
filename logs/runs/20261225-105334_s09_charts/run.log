@@ -1,0 +1,32 @@
+2026-12-25 10:53:39 | INFO    | Koşu başladı: 20261225-105334_s09_charts (seed=31027, commit=ef81066)
+2026-12-25 10:53:41 | INFO    | şekil: split_timeline
+2026-12-25 10:53:43 | INFO    | şekil: frame_intensity
+2026-12-25 10:53:44 | INFO    | şekil: track_overlap
+2026-12-25 10:53:46 | INFO    | şekil: training_curves
+2026-12-25 10:53:48 | INFO    | şekil: tuning
+2026-12-25 10:53:51 | INFO    | şekil: counts_timeline
+2026-12-25 10:53:53 | INFO    | şekil: dice_frames
+2026-12-25 10:53:54 | INFO    | şekil: error_types
+2026-12-25 10:53:55 | INFO    | şekil: timing
+2026-12-25 10:53:58 | INFO    | şekil: distributions
+2026-12-25 10:54:02 | INFO    | şekil: scatter_pair
+2026-12-25 10:54:04 | INFO    | şekil: correlation
+2026-12-25 10:54:05 | INFO    | şekil: ranking
+2026-12-25 10:54:08 | INFO    | şekil: fisher_bars
+2026-12-25 10:54:10 | INFO    | şekil: glcm_settings
+2026-12-25 10:54:12 | INFO    | şekil: experiments
+2026-12-25 10:54:14 | INFO    | şekil: confusions
+2026-12-25 10:54:16 | INFO    | şekil: d15_comparison
+2026-12-25 10:54:18 | INFO    | şekil: votes
+2026-12-25 10:54:20 | INFO    | şekil: dimension
+2026-12-25 10:54:21 | INFO    | şekil: preprocessing
+2026-12-25 10:54:21 | INFO    | şekil: boundary
+2026-12-25 10:54:23 | INFO    | şekil: visual_guess
+2026-12-25 10:54:25 | INFO    | şekil: bonuses
+2026-12-25 10:54:27 | INFO    | şekil: trace_timing
+2026-12-25 10:54:28 | INFO    | şekil: log_runs
+2026-12-25 10:54:30 | INFO    | şekil: dashboard
+2026-12-25 10:54:32 | INFO    | şekil: flow
+2026-12-25 10:54:33 | INFO    | şekil: unet_diagram
+2026-12-25 10:54:34 | INFO    | şekil: protocol
+2026-12-25 10:54:34 | INFO    | Koşu bitti: durum=ok, süre=60.21 s, olay=32, iz=0

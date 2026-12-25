@@ -154,7 +154,7 @@ def test_partial_gt_has_no_frame_metric():
 def test_report_values_defined():
     need("report/main.tex", "report/generated/values.tex")
     keys = set(re.findall(r"csname v@(.+?)\\endcsname", (ROOT / "report/generated/values.tex").read_text(encoding="utf-8")))
-    used = set(re.findall(r"\\V\{([^}#]+)\}", (ROOT / "report/main.tex").read_text(encoding="utf-8")))
+    used = set(re.findall(r"\\V\{([^}#]+)\}", "".join(p.read_text(encoding="utf-8") for p in (ROOT / "report").glob("*.tex"))))
     assert used and used <= keys, used - keys
 
 

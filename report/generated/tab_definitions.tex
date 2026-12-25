@@ -1,0 +1,32 @@
+\begin{tabular}{@{}rllll@{}}
+\toprule
+No. & Öznitelik & Tanım & Birim & Görüntüde temsil ettiği \\
+\midrule
+1 & Ortalama & $\frac{1}{N}\sum_i v_i$ & 0--255 & Ortalama floresan parlaklığı \\
+2 & Medyan & $\mathrm{med}(v)$ & 0--255 & Uç değerlere dayanıklı parlaklık \\
+3 & Standart sapma & $\sqrt{\frac{1}{N}\sum_i (v_i-\mu)^2}$ & 0--255 & İç parlaklık değişkenliği \\
+4 & Minimum & $\min v$ & 0--255 & En karanlık piksel (çekirdekçik, gürültü) \\
+5 & Maksimum & $\max v$ & 0--255 & En parlak odak \\
+6 & Çarpıklık & $G_1$, yanlılık düzeltmeli & birimsiz & Parlak kuyruğun asimetrisi \\
+7 & Basıklık & $G_2$, Fisher (normal $=0$) & birimsiz & Uç değer ağırlığı \\
+8 & Entropi & $-\sum p_k\log_2 p_k$, 256 kutu & bit & Gri düzey çeşitliliği \\
+\midrule
+9 & Alan & $A$, maske piksel sayısı & piksel$^2$ & Çekirdek büyüklüğü \\
+10 & Çevre & $P$, regionprops kestirimi & piksel & Sınır uzunluğu \\
+11 & Dairesellik & $4\pi A/P^2$ & birimsiz & Daireye yakınlık, sınır pürüzü \\
+12 & Dış merkezlik & $\sqrt{1-b^2/a^2}$ & 0--1 & Uzama derecesi \\
+13 & Doluluk & $A/A_{\mathrm{dışbükey}}$ & 0--1 & Girinti, birleşik nesne belirtisi \\
+14 & Büyük eksen & $a$, eşdeğer elips büyük ekseni & piksel & En uzun yöndeki boy \\
+15 & Küçük eksen & $b$, eşdeğer elips küçük ekseni & piksel & En kısa yöndeki en \\
+16 & Eksen oranı & $a/b$ & birimsiz & Uzunluk/en oranı \\
+\midrule
+17 & Kontrast & $\sum p_{ij}(i-j)^2$ & düzey$^2$ & Komşu piksel farkı (karesel) \\
+18 & Farklılık & $\sum p_{ij}|i-j|$ & düzey & Komşu piksel farkı (doğrusal) \\
+19 & Homojenlik & $\sum p_{ij}/(1+(i-j)^2)$ & 0--1 & Yerel düzgünlük \\
+20 & Enerji & $\sqrt{\sum p_{ij}^2}$ & 0--1 & Doku tekdüzeliği \\
+21 & ASM & $\sum p_{ij}^2$ & 0--1 & Açısal ikinci moment \\
+22 & Korelasyon & $\sum p_{ij}(i-\mu)(j-\mu)/\sigma^2$ & $-1$--1 & Komşu gri düzeylerin doğrusal ilişkisi \\
+23 & Ortak entropi & $-\sum p_{ij}\log_2 p_{ij}$ & bit & Doku karmaşıklığı \\
+24 & En yüksek olasılık & $\max p_{ij}$ & 0--1 & En sık komşuluk çiftinin payı \\
+\bottomrule
+\end{tabular}

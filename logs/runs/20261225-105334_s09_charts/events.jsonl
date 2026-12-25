@@ -1,0 +1,32 @@
+{"ts": "2026-12-25T10:53:39.245", "kind": "run_start", "params": {"only": []}}
+{"ts": "2026-12-25T10:53:41.683", "kind": "figure", "name": "split_timeline"}
+{"ts": "2026-12-25T10:53:43.058", "kind": "figure", "name": "frame_intensity"}
+{"ts": "2026-12-25T10:53:44.209", "kind": "figure", "name": "track_overlap"}
+{"ts": "2026-12-25T10:53:46.189", "kind": "figure", "name": "training_curves"}
+{"ts": "2026-12-25T10:53:48.564", "kind": "figure", "name": "tuning"}
+{"ts": "2026-12-25T10:53:51.126", "kind": "figure", "name": "counts_timeline"}
+{"ts": "2026-12-25T10:53:53.133", "kind": "figure", "name": "dice_frames"}
+{"ts": "2026-12-25T10:53:54.732", "kind": "figure", "name": "error_types"}
+{"ts": "2026-12-25T10:53:55.685", "kind": "figure", "name": "timing"}
+{"ts": "2026-12-25T10:53:58.955", "kind": "figure", "name": "distributions"}
+{"ts": "2026-12-25T10:54:02.305", "kind": "figure", "name": "scatter_pair"}
+{"ts": "2026-12-25T10:54:04.619", "kind": "figure", "name": "correlation"}
+{"ts": "2026-12-25T10:54:05.959", "kind": "figure", "name": "ranking"}
+{"ts": "2026-12-25T10:54:08.511", "kind": "figure", "name": "fisher_bars"}
+{"ts": "2026-12-25T10:54:10.098", "kind": "figure", "name": "glcm_settings"}
+{"ts": "2026-12-25T10:54:12.560", "kind": "figure", "name": "experiments"}
+{"ts": "2026-12-25T10:54:14.498", "kind": "figure", "name": "confusions"}
+{"ts": "2026-12-25T10:54:16.277", "kind": "figure", "name": "d15_comparison"}
+{"ts": "2026-12-25T10:54:18.609", "kind": "figure", "name": "votes"}
+{"ts": "2026-12-25T10:54:20.153", "kind": "figure", "name": "dimension"}
+{"ts": "2026-12-25T10:54:21.050", "kind": "figure", "name": "preprocessing"}
+{"ts": "2026-12-25T10:54:21.744", "kind": "figure", "name": "boundary"}
+{"ts": "2026-12-25T10:54:23.533", "kind": "figure", "name": "visual_guess"}
+{"ts": "2026-12-25T10:54:25.471", "kind": "figure", "name": "bonuses"}
+{"ts": "2026-12-25T10:54:27.265", "kind": "figure", "name": "trace_timing"}
+{"ts": "2026-12-25T10:54:28.660", "kind": "figure", "name": "log_runs"}
+{"ts": "2026-12-25T10:54:30.793", "kind": "figure", "name": "dashboard"}
+{"ts": "2026-12-25T10:54:32.631", "kind": "figure", "name": "flow"}
+{"ts": "2026-12-25T10:54:33.674", "kind": "figure", "name": "unet_diagram"}
+{"ts": "2026-12-25T10:54:34.757", "kind": "figure", "name": "protocol"}
+{"ts": "2026-12-25T10:54:34.757", "kind": "run_end", "status": "ok", "duration_s": 60.215}
