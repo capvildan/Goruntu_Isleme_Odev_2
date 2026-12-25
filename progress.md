@@ -5,8 +5,8 @@ En yeni kayıt altta. Faz işaretleri `docs/PLAN.md`, kabul kriterleri `docs/ACC
 ## Kişiden beklenenler
 | # | İş | Neden | Durum |
 |---|---|---|---|
-| 1 | On görsel tahmin (G01–G10: 01 mi, 02 mi?) | Yönerge s.9: sayısal sonuçlardan önce, insan tarafından | bekleniyor |
-| 2 | Colab: pilot, ardından `PILOT=False` eğitim; `UNet_final_31027.zip` → `colab/` | Yönerge s.17 | bekleniyor |
+| 1 | On görsel tahmin (G01–G10: 01 mi, 02 mi?) | Yönerge s.9: sayısal sonuçlardan önce, insan tarafından | geldi (2026-12-25) |
+| 2 | Colab: pilot, ardından `PILOT=False` eğitim; `UNet_final_31027.zip` → `colab/` | Yönerge s.17 | kişi giriş yaptı, eğitimi tarayıcıdan ben çalıştırıyorum |
 | 3 | GitHub deposu ve push onayı | Yönerge s.12, bağlantı raporun ilk sayfasında | sırası gelince |
 
 ## Kayıtlar
@@ -27,6 +27,10 @@ En yeni kayıt altta. Faz işaretleri `docs/PLAN.md`, kabul kriterleri `docs/ACC
 - Seçilen A ayarı: Gauss 15, blok 151, c 0,03, açma r3, tepe uzaklığı 35, en küçük alan 1200. Doğrulamada vize ayarı → yeni ayar: nesne F1 0,604 → 0,958; sayım MAE 3,91 → 0,88; ST Dice 0,812 → 0,943.
 - Genişletilmiş ızgarada da c, Gauss ve alan kenarda. İlk sekiz ayar 0,01 F1 içinde; aynı 32 kareye aşırı uyum olmasın diye tarama durduruldu ve raporda yazıldı.
 - Hat ayrı kopyada uçtan uca prova edildi (s05–s11 ve PDF). Bulunan hatalar: B1'de geliştirmede tek sınıf kalınca tanımsız merkez (artık NA), tabloda sabit öznitelik.
+
+### 2026-12-25 · F2 görsel tahmin
+- On tahmin proje sohbetinde sinan tarafından yazıldı (`1 2 1 2 2 2 1 1 2 1`) ve hiçbir tahmin ya da metrik üretilmeden önce kaydedildi. Cevap anahtarıyla karşılaştırma s08'de yapılır.
+- Tahmini kimin yaptığı (Vildan mı, sinan mı) bilinmiyor; raporda "kişisel gözlem" diye geçer, yazmadan önce sorulacak.
 
 ## Kararlar
 | Karar | Gerekçe |

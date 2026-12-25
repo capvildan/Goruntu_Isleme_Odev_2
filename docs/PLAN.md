@@ -14,7 +14,7 @@ Her fazın kabul kriterleri `docs/ACCEPTANCE_CRITERIA.md` içindedir. İşaret: 
 
 ## F2 Görsel tahmin ve U-Net (R-12…R-19, R-70)
 - [x] Kör görsel tahmin formu üretildi (seed 31027)
-- [~] On insan tahmini kaydedildi (**kişi**)
+- [x] On insan tahmini kaydedildi (**kişi**)
 - [x] `UNet_Starter.ipynb` uyarlandı ve yerelde pilot denendi
 - [~] Colab pilot + nihai eğitim (**kişi**), ZIP `colab/` altına kondu
 - [ ] `training.csv`, `best_model.pth`, maskeler içe aktarıldı ve doğrulandı
