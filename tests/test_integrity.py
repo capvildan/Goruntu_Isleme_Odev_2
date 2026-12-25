@@ -184,6 +184,6 @@ def test_deep_learning_only_in_unet():
 
 def test_deliverables():
     need("report/main.pdf")
-    for f in ("README.md", "requirements.txt", "main.ipynb", "UNet_Starter.ipynb", "config.json", "split.csv", "training.csv", "segmentation.csv",
+    for f in ("README.txt", "requirements.txt", "main.ipynb", "UNet_Starter.ipynb", "config.json", "split.csv", "training.csv", "segmentation.csv",
               "cells.csv", "frames.csv", "selection.csv", "predictions.csv", "metrics.csv", "best_model.pth", "figures"):
         assert (ROOT / f).exists(), f

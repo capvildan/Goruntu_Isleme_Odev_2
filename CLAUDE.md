@@ -34,7 +34,7 @@
 ## 4. Dizin yapısı
 ```
 config.json split.csv training.csv segmentation.csv cells.csv frames.csv selection.csv predictions.csv metrics.csv
-main.ipynb UNet_Starter.ipynb README.md requirements.txt
+main.ipynb UNet_Starter.ipynb README.txt requirements.txt
 src/nucseq/   kütüphane      scripts/  sıralı adımlar sNN_*.py     tests/   birim + bütünlük + e2e
 results/      ara sonuçlar   logs/     runs/<zaman>_<adım>/ + runs_index.csv
 figures/      charts, diagrams (repo), private (yerel)              report/  IEEE LaTeX

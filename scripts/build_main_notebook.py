@@ -34,7 +34,7 @@ Derin öğrenme yalnız B yönteminin segmentasyonundadır; eğitim `UNet_Starte
 | 5 | Ölçütler ve kayıtlı sonuçla karşılaştırma | s.9 |
 | 6 | Kontroller ve bonuslar | s.9–10 |
 
-Tam üretim sırası (`scripts/s00 … s11`) `README.md` dosyasındadır. Veri klasörü `config.json` ya da `CELL_DATA_ROOT` ile verilir.
+Tam üretim sırası (`scripts/s00 … s11`) `README.txt` dosyasındadır. Veri klasörü `config.json` ya da `CELL_DATA_ROOT` ile verilir.
 """)
 code("""
 import sys, json, subprocess
