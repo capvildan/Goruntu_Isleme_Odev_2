@@ -20,7 +20,7 @@ Her fazın kabul kriterleri `docs/ACCEPTANCE_CRITERIA.md` içindedir. İşaret: 
 - [ ] `training.csv`, `best_model.pth`, maskeler içe aktarıldı ve doğrulandı
 
 ## F3 Son işlem ve nesneler (R-10, R-11, R-20…R-25)
-- [~] A: vize ayarı ile yeni ayar aynı doğrulama karelerinde karşılaştırıldı
+- [x] A: vize ayarı ile yeni ayar aynı doğrulama karelerinde karşılaştırıldı
 - [ ] B: son işlem seçimi doğrulamada
 - [ ] 164 kare × 2 yöntem etiketli nesneler, süre ölçümü
 

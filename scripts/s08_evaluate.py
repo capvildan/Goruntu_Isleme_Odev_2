@@ -204,12 +204,16 @@ def bonus1(run, links, gtf, cells):
     for name in ("A", "B", "GT"):
         q = sets[name]
         dev, te = q[q.split == "dev"], q[q.split == "test"]
-        nc = model.NearestCentroid.fit(dev, F.FEATURES)
-        r = pd.DataFrame(dict(true_class=te.class_id, pred_class=nc.predict(te).pred))
+        if dev.groupby("class_id").size().reindex([0, 1]).fillna(0).min() >= 2 and te.class_id.nunique() == 2:
+            nc = model.NearestCentroid.fit(dev, F.FEATURES)
+            r, dim = pd.DataFrame(dict(true_class=te.class_id, pred_class=nc.predict(te).pred)), nc.dim
+        else:                                                      # sınıflardan biri yoksa merkez tanımsız: NA
+            r, dim = pd.DataFrame(dict(true_class=te.class_id, pred_class=np.nan)), 0
         k = lambda d, s: d[d.sequence == s]  # noqa: E731
-        rows.append(metrics_row(r, mask=name, dim=nc.dim, **{f"{g}_{u}_{s}": (len(k(d, s)) if u == "nuclei" else k(d, s).frame.nunique())
+        rows.append(metrics_row(r, mask=name, dim=dim, **{f"{g}_{u}_{s}": (len(k(d, s)) if u == "nuclei" else k(d, s).frame.nunique())
                                                             for g, d in (("dev", dev), ("test", te)) for u in ("frames", "nuclei") for s in config.SEQUENCES}))
     t = pd.DataFrame(rows)
+    t.loc[t.dim == 0, ["accuracy", "balanced_accuracy", "precision", "recall", "f1"]] = np.nan
     t.to_csv(BON / "b1_reference_masks.csv", index=False, float_format="%.8g")
     run.info("B1:\n" + t.round(4).T.to_string())
 

@@ -230,7 +230,7 @@ def distributions():
             v = [q[q.class_id == k][f].dropna().to_numpy() for k in (0, 1)]
             for k in (0, 1):
                 ax.hist(v[k], bins, density=True, color=C[k], alpha=0.45); ax.hist(v[k], bins, density=True, histtype="step", color=C[k], lw=1.2)
-            b = bx.boxplot(v, vert=False, widths=0.6, patch_artist=True, flierprops=dict(marker=".", ms=2, mec="#9a9a9a"), medianprops=dict(color=viz.INK, lw=1.3))
+            b = bx.boxplot(v, orientation="horizontal", widths=0.6, patch_artist=True, flierprops=dict(marker=".", ms=2, mec="#9a9a9a"), medianprops=dict(color=viz.INK, lw=1.3))
             for k in (0, 1):
                 b["boxes"][k].set(facecolor=C[k], alpha=0.55, lw=0)
             ax.set_title(f"{m}: {F.NAMES[f]}"); ax.set_yticks([]); ax.set_xlim(bins[0], bins[-1]); bx.set_xlim(bins[0], bins[-1])

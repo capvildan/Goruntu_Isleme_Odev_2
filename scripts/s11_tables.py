@@ -171,8 +171,8 @@ def feature_tables():
         for m in "AB":
             q = c.loc[(m, f)]
             mark = r"$^{" + str(int(q.order)) + "}$" if q.order <= 10 else ""
-            r += [f"{sig(q.mean0)} $\\pm$ {sig(q.std0)}", f"{sig(q.mean1)} $\\pm$ {sig(q.std1)}", num(q.fisher), num(q.cohen_d, 2), f"{int(q.fisher_rank)}{mark}"]
-            put(f"feat.{m}.{f}.fisher", float(q.fisher)); put(f"feat.{m}.{f}.d", float(q.cohen_d), 2); put(f"feat.{m}.{f}.rank", int(q.fisher_rank))
+            r += [f"{sig(q.mean0)} $\\pm$ {sig(q.std0)}", f"{sig(q.mean1)} $\\pm$ {sig(q.std1)}", num(q.fisher), num(q.cohen_d, 2), f"{int(q.fisher_rank)}{mark}" if np.isfinite(q.fisher_rank) else "sabit"]
+            put(f"feat.{m}.{f}.fisher", float(q.fisher)); put(f"feat.{m}.{f}.d", float(q.cohen_d), 2); put(f"feat.{m}.{f}.rank", int(q.fisher_rank) if np.isfinite(q.fisher_rank) else "NA")
             put(f"feat.{m}.{f}.m0", sig(q.mean0)); put(f"feat.{m}.{f}.m1", sig(q.mean1))
         rows.append(r)
     tex("tab_separation", "@{}l" + "rrrrr" * 2 + "@{}",

@@ -2,3 +2,6 @@ run_id,stage,started_at,duration_s,status,git_commit,n_events,n_traces,seed
 20261225-091219_s00_check_env,s00_check_env,2026-12-25T09:12:19,42.195,ok,none,20,0,31027
 20261225-091303_s01_inventory,s01_inventory,2026-12-25T09:13:03,8.292,ok,none,3,184,31027
 20261225-091317_s02_visual_form,s02_visual_form,2026-12-25T09:13:17,16.372,ok,none,3,0,31027
+20261225-092227_s09_charts,s09_charts,2026-12-25T09:22:27,11.852,error:KeyError,68a4649,2,0,31027
+20261225-092304_s09_charts,s09_charts,2026-12-25T09:23:04,21.764,ok,68a4649,7,0,31027
+20261225-092631_s03_tune_A,s03_tune_A,2026-12-25T09:26:31,623.418,ok,68a4649,3,0,31027
