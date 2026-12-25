@@ -1,0 +1,4 @@
+source,n,accuracy,balanced_accuracy,f1
+İnsan,10,0.6,0.6,0.6
+A-D12,10,1.0,1.0,1.0
+B-D12,10,1.0,1.0,1.0

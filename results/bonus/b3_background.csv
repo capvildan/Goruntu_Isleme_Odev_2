@@ -1,0 +1,13 @@
+input,split,dim,n0,n1,accuracy,balanced_accuracy,precision,recall,f1
+Tam kare ortalaması,val,1,16,16,1,1,1,1,1
+Tam kare ortalaması,test,1,17,17,1,1,1,1,1
+Arka plan (8 ölçü),val,6,16,16,1,1,1,1,1
+Arka plan (8 ölçü),test,6,17,17,0.91176471,0.91176471,1,0.82352941,0.90322581
+Çekirdek ortalaması (A),val,1,16,16,1,1,1,1,1
+Çekirdek ortalaması (A),test,1,17,17,1,1,1,1,1
+Çekirdek ortalaması (B),val,1,16,16,1,1,1,1,1
+Çekirdek ortalaması (B),test,1,17,17,1,1,1,1,1
+A-D13 (72 özet),val,69,16,16,1,1,1,1,1
+B-D13 (72 özet),val,71,16,16,1,1,1,1,1
+A-D13 (72 özet),test,69,17,17,1,1,1,1,1
+B-D13 (72 özet),test,71,17,17,1,1,1,1,1

@@ -1,0 +1,7 @@
+split,sequence,gt,matched_A,matched_B,matched_both
+dev,01,8,8,8,8
+dev,02,91,91,88,88
+test,01,19,13,18,12
+test,02,22,22,21,21
+val,01,60,59,60,59
+val,02,7,7,7,7

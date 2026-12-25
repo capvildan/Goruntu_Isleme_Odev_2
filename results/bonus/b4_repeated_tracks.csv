@@ -1,0 +1,5 @@
+method,subset,tra_markers,unmatched_markers,unique_tracks,n0,n1,accuracy,balanced_accuracy,precision,recall,f1
+A,eşleşen tüm nesneler,791,18,50,386,385,0.62645914,0.62648543,0.62094763,0.64675325,0.63358779
+A,ortak izler çıkarılınca,791,18,8,17,47,0.859375,0.73529412,0.83928571,1,0.91262136
+B,eşleşen tüm nesneler,791,38,51,391,360,0.59387483,0.59631998,0.56594724,0.65555556,0.60746461
+B,ortak izler çıkarılınca,791,38,10,17,37,0.83333333,0.73529412,0.80434783,1,0.89156627
