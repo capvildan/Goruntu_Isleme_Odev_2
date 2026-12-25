@@ -54,4 +54,4 @@ Son incelemede her madde **kanıtla** işaretlenir. Kanıtı olmayan madde işar
 - [x] E3. pytest yeşil; `main.ipynb` temiz oturumda çalışıyor.
   - Kanıt: pytest 48 geçti, 0 atlandı; `main.ipynb` sanal ortam çekirdeğiyle temiz oturumda baştan sona çalıştı: 36756 tahminden kayıtlı `predictions.csv` ile farklı olan 0, `metrics.csv` ile en büyük fark 4.9e-09.
 - [x] E4. Commit mesajları Türkçe, atıf satırı yok.
-  - Kanıt: `git log` içinde Co-Authored/Claude satırı 0 (`test_no_attribution`).
+  - Kanıt: `git log` içinde atıf satırı 0 (`test_no_attribution`).

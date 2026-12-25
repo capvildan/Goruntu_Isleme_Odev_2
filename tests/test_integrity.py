@@ -172,7 +172,7 @@ def test_repo_clean():
 
 def test_no_attribution():
     log = git("log", "--format=%B").lower()
-    assert not any(k in log for k in ("co-authored-by", "generated with", "anthropic", "noreply@"))  # dosya adı (CLAUDE.md) anmak atıf değildir
+    assert not any(k in log for k in ("co-authored-by", "generated with", "anthropic", "noreply@"))
 
 
 def test_deep_learning_only_in_unet():
