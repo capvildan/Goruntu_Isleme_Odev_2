@@ -1,0 +1,7 @@
+sequence,block_a,block_b,n_a,n_b,shared,shared_of_a,shared_of_b
+01,test,val,23,24,22,0.9565,0.9167
+01,test,dev,23,27,22,0.9565,0.8148
+01,val,dev,24,27,24,1.0,0.8889
+02,test,val,32,29,22,0.6875,0.7586
+02,test,dev,32,41,21,0.6562,0.5122
+02,val,dev,29,41,26,0.8966,0.6341

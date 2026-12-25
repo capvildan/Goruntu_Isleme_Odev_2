@@ -1,0 +1,144 @@
+{
+  "locked_at": "2026-12-06T18:14:51",
+  "seed": 31027,
+  "selected_pipeline": "Pipeline A",
+  "selection_rule": "min val MAE → RMSE → süre → adım sayısı",
+  "selection_reason": "en düşük doğrulama MAE",
+  "validation_scores": [
+    {
+      "name": "Pipeline A",
+      "candidate": true,
+      "MAE": 1.2,
+      "RMSE": 1.5491933384829668,
+      "Bias": 0.0,
+      "ExactAcc": 0.2,
+      "mean_time_ms": 639.5258999998987,
+      "f1": 0.8750226544651631,
+      "n_steps": 6,
+      "dev_MAE": 1.0,
+      "dev_RMSE": 1.2649110640673518
+    },
+    {
+      "name": "Pipeline B",
+      "candidate": true,
+      "MAE": 1.8,
+      "RMSE": 2.1447610589527217,
+      "Bias": -0.2,
+      "ExactAcc": 0.0,
+      "mean_time_ms": 393.82743999995,
+      "f1": 0.8798918416955726,
+      "n_steps": 5,
+      "dev_MAE": 1.1,
+      "dev_RMSE": 1.449137674618944
+    },
+    {
+      "name": "Pipeline C",
+      "candidate": true,
+      "MAE": 1.8,
+      "RMSE": 1.9493588689617927,
+      "Bias": 0.6,
+      "ExactAcc": 0.0,
+      "mean_time_ms": 361.2288400008765,
+      "f1": 0.897110710713292,
+      "n_steps": 6,
+      "dev_MAE": 1.2,
+      "dev_RMSE": 1.61245154965971
+    },
+    {
+      "name": "Baseline",
+      "candidate": false,
+      "MAE": 2.4,
+      "RMSE": 2.5298221281347035,
+      "Bias": -1.2,
+      "ExactAcc": 0.0,
+      "mean_time_ms": 49.97388000028877,
+      "f1": 0.6906733787475605,
+      "n_steps": 2,
+      "dev_MAE": 5.8,
+      "dev_RMSE": 6.752777206453653
+    }
+  ],
+  "hist_match_reference": "01/t036",
+  "final_pipeline": {
+    "name": "Pipeline A",
+    "steps": [
+      {
+        "op": "to_float",
+        "params": {}
+      },
+      {
+        "op": "hist_equalize",
+        "params": {}
+      },
+      {
+        "op": "no_filter",
+        "params": {}
+      },
+      {
+        "op": "threshold_adaptive",
+        "params": {
+          "block_size": 151,
+          "c": 0.05,
+          "method": "gaussian"
+        }
+      },
+      {
+        "op": "opening",
+        "params": {
+          "radius": 3
+        }
+      },
+      {
+        "op": "fill_holes",
+        "params": {}
+      },
+      {
+        "op": "watershed_split",
+        "params": {
+          "min_distance": 25
+        }
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 100
+        }
+      }
+    ],
+    "rationale": "Kademeli tek faktör aramasında her aşamanın en iyisi (geliştirme MAE)."
+  },
+  "baseline": {
+    "name": "Baseline",
+    "steps": [
+      {
+        "op": "to_float",
+        "params": {}
+      },
+      {
+        "op": "threshold_otsu",
+        "params": {}
+      },
+      {
+        "op": "label",
+        "params": {}
+      },
+      {
+        "op": "count",
+        "params": {
+          "min_area": 50
+        }
+      }
+    ],
+    "selected_by": "geliştirme MAE (s04 sweep)"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cv2": "5.1.0",
+    "skimage": "0.26.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "tifffile": "2026.11.26"
+  },
+  "note": "Bu dosya test referansları okunmadan önce yazılmış ve ayrı commit ile kilitlenmiştir."
+}

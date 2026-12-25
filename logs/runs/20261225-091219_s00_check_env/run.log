@@ -1,0 +1,22 @@
+2026-12-25 09:12:29 | INFO    | Koşu başladı: 20261225-091219_s00_check_env (seed=31027, commit=none)
+2026-12-25 09:12:29 | INFO    | numpy        2.5.5
+2026-12-25 09:12:29 | INFO    | scipy        1.18.1
+2026-12-25 09:12:29 | INFO    | cv2          5.1.0
+2026-12-25 09:12:29 | INFO    | skimage      0.26.0
+2026-12-25 09:12:29 | INFO    | matplotlib   3.11.2
+2026-12-25 09:12:51 | INFO    | seaborn      0.13.2
+2026-12-25 09:12:51 | INFO    | pandas       3.1.2
+2026-12-25 09:12:51 | INFO    | PIL          13.0.0
+2026-12-25 09:12:51 | INFO    | tifffile     2026.12.12
+2026-12-25 09:12:51 | INFO    | imagecodecs  2026.11.11
+2026-12-25 09:12:51 | INFO    | plotly       7.3.0
+2026-12-25 09:12:51 | INFO    | torch        2.16.0+cpu
+2026-12-25 09:12:55 | INFO    | nbconvert    7.18.0
+2026-12-25 09:12:55 | INFO    | nbformat     5.11.1
+2026-12-25 09:12:55 | INFO    | pytest       9.2.0
+2026-12-25 09:12:56 | INFO    | fitz         2.3
+2026-12-25 09:12:56 | INFO    | İşlemci: Intel64 Family 6 Model 78 Stepping 3, GenuineIntel | torch iş parçacığı: 2 | CUDA: False
+2026-12-25 09:12:56 | INFO    | Sekans 01: {'ham': 92, 'ST': 92, 'GT/SEG': 30, 'TRA': 92}
+2026-12-25 09:12:56 | INFO    | Sekans 02: {'ham': 92, 'ST': 92, 'GT/SEG': 20, 'TRA': 92}
+2026-12-25 09:13:01 | INFO    | tectonic + IEEEtran derlemesi başarılı
+2026-12-25 09:13:01 | INFO    | Koşu bitti: durum=ok, süre=42.20 s, olay=20, iz=0

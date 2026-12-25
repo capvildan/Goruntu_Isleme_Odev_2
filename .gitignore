@@ -1,0 +1,42 @@
+# Veri seti ve maskeler (yönerge s.12: ham görüntü/maske GitHub'a yüklenmez)
+data/
+masks/
+*.tif
+*.tiff
+*.zip
+*.rar
+
+# Veri görüntüsü içeren şekiller: yalnız rapor / özel teslim
+figures/private/
+
+# Colab'dan gelen ham çıktı klasörü (maske PNG'leri ve ağırlık içerir)
+colab/
+best_model.pth
+*.pth
+
+# Ders materyali
+*.docx
+docs/yonerge/
+Odev_2.txt
+UNet_Starter_v2.ipynb
+
+# Özel teslim paketi ve derlenmiş rapor (veri görüntüsü içerir)
+Teslimat/
+report/main.pdf
+Rapor.pdf
+report/*.aux
+report/*.log
+report/*.out
+report/*.bbl
+report/*.blg
+report/*.xdv
+
+# Ortam
+.venv/
+tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+*.executed.ipynb
+.claude/settings.local.json

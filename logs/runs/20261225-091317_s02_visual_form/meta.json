@@ -1,0 +1,24 @@
+{
+  "run_id": "20261225-091317_s02_visual_form",
+  "stage": "s02_visual_form",
+  "started_at": "2026-12-25T09:13:17",
+  "seed": 31027,
+  "git_commit": "none",
+  "python": "3.12.10",
+  "platform": "Windows-10-10.0.19044-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cv2": "5.1.0",
+    "skimage": "0.26.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "tifffile": "2026.12.12",
+    "torch": "2.16.0+cpu"
+  },
+  "params": {},
+  "duration_s": 16.372,
+  "status": "ok",
+  "n_events": 3,
+  "n_traces": 0
+}

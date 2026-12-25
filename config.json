@@ -1,0 +1,60 @@
+{
+  "student": {
+    "name": "Vildan ÇAP",
+    "number": "264329001",
+    "last5": "29001"
+  },
+  "seed": 31027,
+  "seed_formula": "int(last5) + 2026",
+  "dataset": {
+    "name": "Fluo-N2DH-GOWT1",
+    "page": "https://celltrackingchallenge.net/2d-datasets/",
+    "url": "https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip",
+    "root": "data/Fluo-N2DH-GOWT1",
+    "env_var": "CELL_DATA_ROOT",
+    "sequences": [
+      "01",
+      "02"
+    ],
+    "class_of_sequence": {
+      "01": 0,
+      "02": 1
+    }
+  },
+  "split": {
+    "test": [
+      0,
+      16
+    ],
+    "val": [
+      22,
+      37
+    ],
+    "dev": [
+      43,
+      91
+    ],
+    "buffer": [
+      [
+        17,
+        21
+      ],
+      [
+        38,
+        42
+      ]
+    ]
+  },
+  "visual_guess": {
+    "n_per_sequence": 5,
+    "display_window": [
+      0,
+      60
+    ]
+  },
+  "intensity_range": {
+    "lo": 0,
+    "hi": 255,
+    "source": "iki sekansın 98 geliştirme karesi, ortak min–maks"
+  }
+}

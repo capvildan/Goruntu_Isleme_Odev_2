@@ -1,0 +1,19 @@
+# Python 3.12; torch icin CPU tekerlegi: pip install torch --index-url https://download.pytorch.org/whl/cpu
+imagecodecs==2026.11.11
+ipykernel==7.4.0
+jupyter==1.1.1
+matplotlib==3.11.2
+nbconvert==7.18.0
+nbformat==5.11.1
+numpy==2.5.5
+opencv-python-headless==5.1.0.95
+pandas==3.1.2
+pillow==13.0.0
+plotly==7.3.0
+pymupdf==2.3
+pytest==9.2.0
+scikit-image==0.26.0
+scipy==1.18.1
+seaborn==0.13.2
+tifffile==2026.12.12
+torch==2.16.0+cpu

@@ -1,0 +1,4 @@
+run_id,stage,started_at,duration_s,status,git_commit,n_events,n_traces,seed
+20261225-091219_s00_check_env,s00_check_env,2026-12-25T09:12:19,42.195,ok,none,20,0,31027
+20261225-091303_s01_inventory,s01_inventory,2026-12-25T09:13:03,8.292,ok,none,3,184,31027
+20261225-091317_s02_visual_form,s02_visual_form,2026-12-25T09:13:17,16.372,ok,none,3,0,31027
