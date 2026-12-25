@@ -20,7 +20,7 @@ Her kriter ölçülebilir; "Kanıt" sütunu doğrulayan test veya dosyadır.
 | AC-2.4 | 164 maske, 1024×1024, değerler {0,255}; ağırlıklarla yerelde yeniden üretiliyor | `test_unet_masks` |
 | **F3** | | |
 | AC-3.1 | Vize ayarı ve yeni ayar aynı 32 doğrulama karesinde tablolanmış | `results/segmentation/tuning_*.csv` |
-| AC-3.2 | Kare içinde kimlikler benzersiz ve ardışık; kenar kuralı iki yöntemde aynı | `test_objects` |
+| AC-3.2 | Kare içinde kimlikler benzersiz ve ardışık; kenar kuralı iki yöntemde aynı | `test_objects_unique_and_split`, `test_cells_and_frames` |
 | **F4** | | |
 | AC-4.1 | GLCM ölçüleri dikdörtgen maskede scikit-image ile 1e−9 içinde aynı | `test_glcm_vs_skimage` |
 | AC-4.2 | Maske dışı piksel değişince hiçbir öznitelik değişmiyor | `test_mask_isolation` |

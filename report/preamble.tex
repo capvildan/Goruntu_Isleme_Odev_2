@@ -1,0 +1,39 @@
+\usepackage{fontspec}
+\setmainfont{texgyretermes}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Language=Turkish]
+\setmonofont{texgyrecursor}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic,Scale=0.86]
+\usepackage{babel}
+\babelprovide[import,main,hyphenrules=turkish]{turkish}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx,booktabs,array,multirow}
+\usepackage[table]{xcolor}
+\usepackage{cite}
+\usepackage{fancyvrb}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\urlstyle{same}
+
+\graphicspath{{../figures/charts/}{../figures/diagrams/}{../figures/private/}}
+\addto\captionsturkish{%
+  \renewcommand{\figurename}{Şekil}%
+  \renewcommand{\tablename}{TABLO}%
+  \renewcommand{\abstractname}{Özet}%
+  \renewcommand{\refname}{Kaynaklar}%
+}
+\renewcommand{\IEEEkeywordsname}{Anahtar Kelimeler}
+
+% Ölçüm sonucu olan her sayı generated/values.tex dosyasından gelir.
+\newcommand{\V}[1]{\ifcsname v@#1\endcsname\csname v@#1\endcsname\else\textcolor{red}{[#1]}\fi}
+\input{generated/values.tex}
+
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.08}
+\newcommand{\widetab}[1]{\resizebox{\textwidth}{!}{\input{generated/#1.tex}}}
+\newcommand{\coltab}[1]{\resizebox{\columnwidth}{!}{\input{generated/#1.tex}}}
+\newcommand{\nattab}[1]{{\footnotesize\input{generated/#1.tex}}}
+\newcommand{\px}{piksel}
+\hyphenpenalty=600
+\emergencystretch=1.5em
+\setcounter{topnumber}{3}\setcounter{dbltopnumber}{3}\setcounter{totalnumber}{5}
+\renewcommand{\topfraction}{.92}\renewcommand{\dbltopfraction}{.92}\renewcommand{\textfraction}{.06}
+\renewcommand{\floatpagefraction}{.8}\renewcommand{\dblfloatpagefraction}{.8}

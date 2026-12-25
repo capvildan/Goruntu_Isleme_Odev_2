@@ -1,0 +1,123 @@
+\section{Bulgular}
+\subsection{U-Net eğitimi}
+Eğitim \V{unet.gpu} üzerinde (PyTorch \V{unet.torch}~\cite{pytorch}) \V{unet.epochs} epoch ve \V{unet.minutes} dakika sürmüştür. En yüksek doğrulama Dice değeri \V{unet.best}. epoch'ta \V{unet.valdice} olmuş ve bu ağırlıklar saklanmıştır (Şekil~\ref{fig:training}). Batch boyutu bellek nedeniyle değiştirilmemiştir. Bu değer ST maskelerine göredir ve uzman maskesiyle ölçülmüş bir test başarısı değildir.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{training_curves}
+\caption{Eğitim ve doğrulama kaybı ile Dice eğrileri. Referans ST'dir (98 geliştirme ve 32 doğrulama karesi).}\label{fig:training}\end{figure*}
+
+\subsection{Segmentasyon, sayım ve süre}
+Şekil~\ref{fig:masks} her sekans için Dice değeri medyana en yakın test karesini, Şekil~\ref{fig:overlays} aynı karelerde nesne sınırlarını gösterir. Kareler seçmece değildir. Tablo~\ref{tab:seg} test sonuçlarını özetler; kare bazlı değerler Şekil~\ref{fig:counts} ve~\ref{fig:dice}'dedir.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{masks_compare}
+\caption{Ham görüntü, ST referansı ve iki yöntemin son işlem öncesi ve sonrası maskeleri. Bütün paneller tam kare ve aynı ölçektedir.}\label{fig:masks}\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.94\textwidth]{overlays}
+\caption{Aynı karelerde nesne sınırları. Sarı artılar TRA işaretlerinin merkezidir.}\label{fig:overlays}\end{figure*}
+
+\begin{table*}[t]\caption{Test segmentasyon ve sayım sonuçları (piksel ölçütleri ST, sayım ve nesne F1 TRA referanslı; kare ortalaması)}\label{tab:seg}\centering
+\nattab{tab_segmentation}\end{table*}
+
+\begin{table}[t]\caption{Testteki kısmi GT/SEG çekirdeklerinde nesne düzeyi başarı (saptanan: en iyi IoU $\geq 0{,}50$)}\label{tab:gtobj}\centering
+\nattab{tab_gt_objects}\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{counts_timeline}
+\caption{Kareye göre TRA çekirdek sayısı ve iki yöntemin saptadığı nesne sayısı.}\label{fig:counts}\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{dice_frames}
+\caption{Test karelerinde ST Dice dağılımı, kare bazlı A--B karşılaştırması ve sayım hatasıyla ilişkisi.}\label{fig:dice}\end{figure*}
+
+%YORUM segmentasyon
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{cleaning}
+\caption{Son işlemin sekans 02'deki etkisi: ham maske, temizlenmiş maske ve ayrılmış nesneler.}\label{fig:cleaning}\end{figure*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{error_types}
+\caption{Testte TRA işaretlerine göre hata türleri (34 kare).}\label{fig:errtypes}\end{figure}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{timing}
+\caption{Aynı işlemcide (Intel i5-6300U) ortalama ms/kare. U-Net eğitimi dahil değildir.}\label{fig:timing}\end{figure}
+
+\subsection{GLCM ayarı deneyi}
+%YORUM glcm
+\begin{table}[t]\caption{GLCM ayarlarının karşılaştırması (geliştirme alt kümesi). $L$: gri düzey, $d$: uzaklık, K/H: kontrast/homojenlik}\label{tab:glcm}\centering
+\coltab{tab_glcm}\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{glcm_settings}
+\caption{Dört GLCM ayarında sınıf ortalamaları, Fisher puanı ve kullanılabilir nesne sayısı.}\label{fig:glcm}\end{figure*}
+
+\subsection{Sınıf dağılımları ve öznitelik seçimi}
+\begin{table*}[t]\caption{Özniteliklerin geliştirme çekirdeklerinde sınıflara göre ayrışması. Sıra Fisher sırasıdır; üst simge, seçim sırasını gösterir (ilk 10)}\label{tab:sep}\centering
+\widetab{tab_separation}\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{distributions}
+\caption{Her gruptan bir öznitelik için sınıf dağılımları (geliştirme çekirdekleri), histogram ve kutu grafiği.}\label{fig:dist}\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{ranking}
+\caption{İlk 10 özniteliğin iki yöntemdeki sırası.}\label{fig:ranking}\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{fisher_bars}
+\caption{24 özniteliğin Fisher puanı ve korelasyon nedeniyle ertelenenler.}\label{fig:fisher}\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.95\textwidth]{correlation}
+\caption{Geliştirme çekirdeklerinde Spearman korelasyonu.}\label{fig:corr}\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{scatter_pair}
+\caption{Tek başına zayıf iki özniteliğin birlikte sağladığı ayrım (geliştirme).}\label{fig:scatter}\end{figure*}
+
+%YORUM secim
+
+\subsection{32 ana deney}
+\begin{table*}[t]\caption{32 ana deneyin doğrulama ve test sonuçları. DD: dengeli doğruluk. $n_0/n_1$: test örnek sayıları}\label{tab:exp}\centering
+\widetab{tab_experiments}\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{experiments}
+\caption{32 deneyin dengeli doğruluğu, doğrulama ve test.}\label{fig:exp}\end{figure*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{confusions}
+\caption{Test karışıklık matrisleri. Satır gerçek, sütun tahmin edilen sınıftır; kare deneylerinde üçüncü sütun ``karar yok'' kareleridir.}\label{fig:conf}\end{figure*}
+
+\begin{table}[t]\caption{D12 kaynağının doğrulamada seçimi (kare çoğunluk oyu, 32 kare)}\label{tab:d12}\centering
+\nattab{tab_d12}\end{table}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{dimension}
+\caption{Boyuta göre çekirdek düzeyi dengeli doğruluk (D11, D10, D09, D08, D07).}\label{fig:dim}\end{figure}
+
+%YORUM deneyler
+
+\subsection{D15: parlaklık etkisi azaltıldığında}
+\begin{table*}[t]\caption{Aynı çekirdeklerde D06, D07 ve D15}\label{tab:d15}\centering
+\nattab{tab_d15}\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{d15_comparison}
+\caption{D06, D07 ve D15'in dengeli doğruluğu.}\label{fig:d15}\end{figure*}
+
+%YORUM d15
+
+\subsection{D16: çekirdek oylarıyla kare kararı}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{votes}
+\caption{D16'da kare başına çekirdek oyları (test).}\label{fig:votes}\end{figure*}
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{vote_example}
+\caption{Oy farkı oransal olarak en küçük test karesi. Sınır rengi çekirdeğin D15 oyunu gösterir.}\label{fig:voteex}\end{figure}
+
+%YORUM d16

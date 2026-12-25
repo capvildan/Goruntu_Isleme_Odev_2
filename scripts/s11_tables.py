@@ -331,10 +331,22 @@ def bonus_tables():
         put(f"b4.{r.sequence}.pct", r.percent, 1); put(f"b4.{r.sequence}.n", int(r.test_tracks)); put(f"b4.{r.sequence}.seen", int(r.seen_in_dev))
 
 
+def log_excerpts():
+    """Koşu günlüklerinden kısa kesitler (rapor eki). İçerik değiştirilmez; yalnız tarih kısaltılır, uzun satır kesilir."""
+    for name, step, keep in (("log_lock", "s07_predict_lock", 48), ("log_eval", "s08_evaluate", 0)):
+        run = sorted((ROOT / "logs" / "runs").glob(f"*_{step}"))[-1]
+        lines = (run / "run.log").read_text(encoding="utf-8").splitlines()
+        if step == "s08_evaluate":
+            i = next(k for k, s in enumerate(lines) if "Dengeli doğruluk:" in s)
+            lines = lines[:2] + ["..."] + lines[i:i + 20] + ["..."] + lines[-1:]
+        (G / f"{name}.txt").write_text("\n".join(f"$ python scripts/{step}.py" if k < 0 else s[11:108] if s[:2] == "20" else s[:97]
+                                                 for k, s in enumerate(["", *lines[:keep or None]], -1)) + "\n", encoding="utf-8")
+
+
 if __name__ == "__main__":
     with RunLogger("s11_tables") as run:
         G.mkdir(parents=True, exist_ok=True)
-        for fn in (data_tables, unet_values, segmentation_tables, feature_tables, classification_tables, control_tables, bonus_tables):
+        for fn in (data_tables, unet_values, segmentation_tables, feature_tables, classification_tables, control_tables, bonus_tables, log_excerpts):
             fn()
         c1 = lock.lock_commit()
         put("commit.one", c1[:10])

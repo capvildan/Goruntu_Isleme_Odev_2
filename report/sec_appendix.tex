@@ -1,0 +1,29 @@
+\clearpage
+\appendices
+\section{Öznitelik Tanımları}
+$v_i$ maske içindeki ham piksel değeri, $N$ piksel sayısı, $p_k$ histogram olasılığı, $p_{ij}$ simetrik ve normalize GLCM elemanıdır. Doku ölçüleri dört yönün ortalamasıdır.
+
+\begin{table*}[!ht]\caption{24 özniteliğin tanımı, birimi ve görüntüde temsil ettiği}\label{tab:defs}\centering
+\nattab{tab_definitions}\end{table*}
+
+\section{Ek Tablolar}
+\begin{table*}[!ht]\caption{Doğrulama segmentasyon sonuçları (piksel ölçütleri ST, sayım ölçütleri TRA; son iki sütun tam GT/SEG karelerindedir)}\label{tab:segval}\centering
+\nattab{tab_segmentation_val}\end{table*}
+
+\begin{table*}[!ht]\caption{Çekirdek ve kare düzeyinde seçilen ilk 10 öznitelik (geliştirme)}\label{tab:selected}\centering
+\nattab{tab_selected}
+\\[2pt]{\footnotesize $\dagger$: korelasyon nedeniyle ertelenmiş, 10 sütuna ulaşılamadığı için geri eklenmiştir.}\end{table*}
+
+\section{Çalıştırma Kayıtları}
+Her adım zaman damgalı bir klasöre günlük, olay ve iz dosyası yazar. Şekil~\ref{fig:logruns} kayıtlı koşuların süresini, Şekil~\ref{fig:trace} iz kayıtlarından çizilen kare bazlı süreleri gösterir. Aşağıdaki satırlar koşu günlüklerinden alınmıştır.
+
+\begin{figure}[!ht]\centering
+\includegraphics[width=\columnwidth]{log_runs}
+\caption{Adımların en son başarılı koşularının süresi (\texttt{logs/runs\_index.csv}).}\label{fig:logruns}\end{figure}
+
+\begin{figure*}[!ht]\centering
+\includegraphics[width=\textwidth]{trace_timing}
+\caption{İz kayıtlarından kare bazlı süre.}\label{fig:trace}\end{figure*}
+
+\VerbatimInput[fontsize=\tiny,frame=single,framesep=1.5mm,rulecolor=\color{gray}]{generated/log_lock.txt}
+\VerbatimInput[fontsize=\tiny,frame=single,framesep=1.5mm,rulecolor=\color{gray}]{generated/log_eval.txt}

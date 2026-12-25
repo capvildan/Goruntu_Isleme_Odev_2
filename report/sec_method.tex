@@ -1,0 +1,99 @@
+\section{Amaç ve Veri}
+\subsection{Araştırma sorusu}
+Bu çalışma iki soruyu deneyle yanıtlar. Birincisi, bir mikroskop karesinin hangi görüntü sekansından geldiği tek bir çekirdeğe bakılarak bulunabilir mi? İkincisi, aynı karedeki bütün çekirdekler birlikte değerlendirildiğinde karar nasıl değişir? Bunun için ara sınav projesinde geliştirilen klasik hat (A) ile sıfırdan eğitilen bir U-Net (B) aynı karelerde çalıştırılmış, iki yöntemin maskelerinden aynı fonksiyonlarla öznitelik çıkarılmış ve basit karar kurallarıyla 32 deney yapılmıştır. Birincil sonuç, parlaklık etkisini azaltan D15 deneyinin çekirdek düzeyi dengeli doğruluğudur.
+
+\subsection{Veri seti ve ön inceleme}
+Cell Tracking Challenge kapsamındaki Fluo-N2DH-GOWT1 eğitim arşivi~\cite{maska2023,ulman2017}, GFP ile işaretlenmiş fare kök hücresi çekirdeklerinin $1024\times1024$ piksel, 8 bit floresan görüntülerinden oluşur~\cite{bartova2011}. Arşivde 92'şer karelik iki sekans vardır. Sekans 01 sınıf 0, sekans 02 sınıf 1 (pozitif sınıf) olarak kodlanmıştır. Resmî yarışma test arşivi kullanılmamıştır. Sınıf etiketi yalnızca kaydın kimliğidir; sonuçlar cihaz, hastalık veya hücre tipi tanısı olarak yorumlanamaz.
+
+Sayısal analizden önceki incelemede iki sekans da koyu zeminde, aralarında sönük çekirdekler bulunan görüntüler olarak görülmüştür. Kare ortalama yoğunluğu sekans 01 için ortalama \V{mean.01}, sekans 02 için \V{mean.02} düzeyidir ve bu fark kayıt boyunca korunur (Şekil~\ref{fig:intensity}). Parlaklığın sekansı kolayca ele verebileceği bu nedenle baştan bilinmektedir. D15 deneyi tam olarak bu kestirme yolu kapatmak için gereklidir.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{frame_intensity}
+\caption{Kare ortalama yoğunluğunun zamana göre değişimi ($n=184$ kare, ham piksel değerleri).}\label{fig:intensity}\end{figure}
+
+\subsection{Zaman blokları}
+Kareler zaman sırasına göre bölünmüştür: 000--016 test, 022--037 doğrulama, 043--091 geliştirme (Şekil~\ref{fig:split}). 017--021 ve 038--042 tampon kareleri hiçbir kümeye girmemiştir. Toplam 34 test, 32 doğrulama ve 98 geliştirme karesi vardır. Yamalar ve çekirdekler bölünmeden sonra çıkarılmış, aynı karedeki bütün nesneler aynı grupta tutulmuştur. Seed, öğrenci numarasının son beş hanesine 2026 eklenerek $29001+2026=31027$ alınmış; eğitimde, karıştırmada ve örnek seçiminde kullanılmıştır.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{split_timeline}
+\caption{Zaman blokları ve GT/SEG anotasyonlarının yeri. İşaretler GT/SEG bulunan kareleri, anotasyonun tam veya kısmi oluşuna göre gösterir.}\label{fig:split}\end{figure*}
+
+\begin{table}[t]\caption{Gruplara göre kare, anotasyon ve nesne sayıları}\label{tab:data}\centering
+\coltab{tab_data}
+\\[2pt]\parbox{\columnwidth}{\footnotesize GT (tam): GT/SEG dosyası olan kare sayısı ve ayraç içinde bütün çekirdekleri işaretli kare sayısı. Vize: ara sınavda kullanılmış kare. Nesne: saptanan / sınıflandırmada geçerli çekirdek.}\end{table}
+
+\subsection{Anotasyon kapsamı ve bağımsızlık}
+ST ve TRA dosyaları bütün karelerde vardır. GT/SEG kapsamı her karede GT nesneleri ile TRA işaretleri karşılaştırılarak denetlenmiştir. Testteki 12 GT/SEG karesinin (01: 11, 02: 1) \emph{hiçbiri} bütün çekirdekleri içermez. Kısmi bir karede işaretsiz çekirdek arka plan sayılamayacağından testte tam kare GT Dice değeri verilmemiş, GT yalnızca nesne düzeyinde kullanılmıştır. Tablo~\ref{tab:data} grupların içeriğini özetler.
+
+Beş karelik tampon, aynı çekirdeğin iki blokta görünmesini önlemez. TRA kimliklerine göre test izlerinin sekans 01'de \V{track.01.test.dev}/\V{track.01.test.n} (\%\V{track.01.test.dev.pct}), sekans 02'de \V{track.02.test.dev}/\V{track.02.test.n} (\%\V{track.02.test.dev.pct}) kadarı geliştirme bloğunda da vardır (Şekil~\ref{fig:tracks}). Testte ayrıca ara sınavda kullanılmış \V{data.test.01.vize}+\V{data.test.02.vize} kare bulunur. Klasik yöntemin başlangıç ayarı bu kareleri de görmüş olan ara sınav taramasından geldiği için A yönteminin test sonucu bu yönden hafif iyimser olabilir. Bu iki nedenle sonuçlar yeni kayıtlara genellenemez.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{track_overlap}
+\caption{TRA kimliklerinin bloklar arasındaki kesişimi, sekans içinde.}\label{fig:tracks}\end{figure}
+
+\section{Yöntem}
+\subsection{Ortak işlem hattı ve test protokolü}
+İki hat Şekil~\ref{fig:flow}'da birlikte gösterilmiştir. Yalnızca ham maskenin üretimi farklıdır. Son işlem fonksiyonu, öznitelik fonksiyonları, seçim ve karar kuralları ortaktır. Böylece A ile B arasındaki fark maskelere bağlanabilir. Derin öğrenme yalnızca B'nin segmentasyonunda kullanılmıştır.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{flow}
+\caption{İki yöntemin paralel işlem hattı. Her yöntem kendi maskelerinden kendi öznitelik tablosunu üretir.}\label{fig:flow}\end{figure*}
+
+Test kaydı iki aşamalıdır (Şekil~\ref{fig:protocol}). Ayarlar ve test tahminleri birinci commit'e (\texttt{\V{commit.one}}) yazılmış, test ölçütleri daha sonraki ikinci commit'te (\texttt{\V{commit.two}}) eklenmiştir. Test bloğunun referans maskeleri kod içinde kilitlidir. Kilit, tahmin dosyalarının SHA-256 özetleri birinci commit'teki özetlerle aynıysa açılır. Tek istisna, yönergenin istediği iz kesişimi ve anotasyon kapsamı denetimidir; bu denetim başarı ölçütü üretmez.
+
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{protocol}
+\caption{İki aşamalı test kaydı ve kilit denetimi.}\label{fig:protocol}\end{figure}
+
+\subsection{A yöntemi: klasik hat ve vizeye göre değişiklikler}
+Ara sınavdaki nihai hat başlangıç noktasıdır: 256 düzeyli histogram eşitleme, Gauss ağırlıklı uyarlamalı eşik (blok 151, $c=0{,}05$), yarıçapı 3 olan diskle bir kez açma, delik doldurma, uzaklık dönüşümü üzerinde işaretçi kontrollü watershed~\cite{vincent1991} (tepe uzaklığı 25, yumuşatma $\sigma=2$) ve en az 100 piksel alan koşulu. Bir piksel, yerel eşiğin $c$ kadar üstündeyse ön plandır.
+
+Eski ve yeni ayar aynı 32 doğrulama karesinde karşılaştırılmıştır (Tablo~\ref{tab:tuning}, Şekil~\ref{fig:tuning}). Seçim ölçütü taramadan önce sabitlenmiştir: TRA işaretlerine göre nesne F1, eşitlikte sayım MAE, sonra ST Dice. Birinci ölçüt sayım hatası değildir, çünkü kaçırılan ve fazladan bulunan nesneler sayımda birbirini götürebilir. İlk taramanın en iyisi ızgaranın kenarında çıktığı için ızgara bir kez genişletilmiştir. Seçilen ayarda eşitlemeden sonra çekirdek boyu \V{raw.A.gauss_ksize} olan Gauss süzgeci, blok \V{raw.A.block_size}, $c=\V{raw.A.c}$; son işlemde açma yarıçapı \V{post.A.open_radius}, tepe uzaklığı \V{post.A.min_distance} ve en küçük alan \V{post.A.min_area} kullanılır. Sekansa göre farklı parametre seçilmemiştir.
+
+\begin{table*}[t]\caption{Son işlem ayarlarının doğrulama karşılaştırması (32 kare; sayım ve nesne F1 için TRA, Dice için ST referansı)}\label{tab:tuning}\centering
+\nattab{tab_tuning}\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{tuning}
+\caption{Doğrulama taramaları: A'nın ham maske ayarları ve iki yöntemin son işlem ayarları.}\label{fig:tuning}\end{figure*}
+
+\subsection{B yöntemi: U-Net eğitimi}
+Öğretim elemanının sağladığı \texttt{UNet\_Starter.ipynb} dosyasındaki model ve eğitim kodu değiştirilmeden kullanılmıştır. Yalnızca seed'in kaynağı (\texttt{SON\_BES}) girilmiş, donanım ve süre kaydı eklenmiştir. Model~\cite{ronneberger2015} tek kanallı 2B U-Net'tir; dört seviyede 16, 32, 64 ve 128, darboğazda 256 filtre bulunur (Şekil~\ref{fig:unet}). Her kare $256\times256$ piksellik 16 yamaya, adım 256 ile bölünür. 1024, 256'nın katı olduğundan dolguya gerek kalmaz. Hedef, ST etiketinin sıfırdan büyük olduğu piksellerdir.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=.92\textwidth]{unet}
+\caption{Kullanılan U-Net. Boyutlar yükseklik $\times$ genişlik $\times$ kanal sayısıdır.}\label{fig:unet}\end{figure*}
+
+Tek model, iki sekansın 98 geliştirme karesiyle (1568 yama) rastgele başlangıçtan eğitilmiştir. Adam~\cite{kingma2015}, öğrenme oranı 0,001, batch \V{unet.batch} ve BCEWithLogits + Dice kaybı kullanılmıştır. Üst sınır 30 epoch'tur; doğrulama Dice değeri beş epoch iyileşmezse eğitim durur. Yoğunluklar geliştirme karelerinin ortak en küçük ve en büyük değerleriyle $[0,1]$ aralığına taşınır. 32 doğrulama karesinde en yüksek ortalama kare Dice değerini veren ağırlıklar saklanır. Tahminde logitlere bir kez sigmoid uygulanır, olasılık $\geq 0{,}50$ ise ön plan kabul edilir ve yamalar aynı sırayla birleştirilir. Önceden eğitilmiş ağırlık veya ikinci bir model kullanılmamıştır.
+
+\subsection{Maske temizliği ve nesne kaydı}
+İki yönteme aynı sıra uygulanır: açma, delik doldurma, watershed veya 8 komşuluklu etiketleme, küçük nesneleri çıkarma. İşlemler birleştirilmiş $1024\times1024$ karede yapılır, böylece yama sınırındaki bir çekirdek iki kez sayılmaz. Yalnızca parametreler yönteme göre doğrulamada seçilir. Her nesneye kare içinde benzersiz bir kimlik verilir.
+
+Kenar kuralı ölçümden önce belirlenmiştir. Görüntü kenarına değen nesne sayıma girer, fakat şekli kesik olduğu için sınıflandırmada geçersizdir. Doluluğu 0,80 altında olan nesne çıkarılmaz, yalnızca işaretlenir; çıkarılması birleşme hatalarını gizlerdi. Bütün gruplarda kenara değen nesne sayısı A'da \V{obj.A.all.border}/\V{obj.A.all.n}, B'de \V{obj.B.all.border}/\V{obj.B.all.n}; şekli bozuk diye işaretlenen nesne sayısı A'da \V{obj.A.all.distorted}, B'de \V{obj.B.all.distorted}'dir.
+
+\subsection{Segmentasyon ve sayım ölçütleri}
+Dice, IoU, kesinlik ve duyarlılık her karede ayrı hesaplanıp ortalanır. Sayım hatası $e=\hat n-n$, TRA maskesindeki benzersiz kimlik sayısına göredir; MAE, RMSE, yanlılık ve tam eşleşme oranı bundan türetilir. Nesne F1 için bir nesne, TRA işaretinin yarısından fazlasını örtüyorsa o çekirdeği saptamış sayılır. Birden fazla işareti örten nesne tek doğru pozitiftir, kalan işaretler birleşme hatasıdır. Süre; ön işleme, tahmin ve son işlemi içerir, eğitim ayrıca verilir.
+
+\subsection{Öznitelikler}
+Her çekirdek için 24 öznitelik hesaplanır: sekiz birinci derece yoğunluk, sekiz şekil ve sekiz ikinci derece doku ölçüsü. Tanımlar ve birimler Ek~A'dadır. Bütün yoğunluk ölçüleri ham görüntüde, yalnızca maske içindeki piksellerden alınır. Histogram ve GLCM aralığı geliştirme karelerinin ortak en küçük ve en büyük değeridir ($[0,255]$). Entropide 256 kutu, çarpıklık ve basıklıkta yanlılık düzeltmesi, çevre için scikit-image~\cite{scikitimage} \texttt{perimeter} kestirimi kullanılır. Paydası sıfır olan oranlar NA'dır.
+
+GLCM~\cite{haralick1973} yalnızca iki ucu da çekirdek içinde olan piksel çiftleriyle kurulur, simetrik yapılır ve toplamı 1 olacak biçimde normalize edilir. Ana deneylerde $L=32$ ve uzaklık 1'dir; 0°, 45°, 90° ve 135° yönlerinin geçerli ölçüleri eşit ağırlıkla ortalanır. Uygulama, dikdörtgen maskede scikit-image sonucuyla $10^{-9}$ duyarlıkta karşılaştırılmıştır. Sabit gri düzeyli nesnede korelasyon tanımsızdır; bu durum A'da \V{obj.A.all.na_corr}, B'de \V{obj.B.all.na_corr} nesnede görülmüştür.
+
+\subsection{Seçim ve karar kuralları}
+Seçim yalnızca geliştirme çekirdekleriyle ve iki yöntemde ayrı yapılır. Sonsuz değerler eksik sayılır, eksikler geliştirme medyanıyla doldurulur; sınıfa özel doldurma yoktur. Fisher puanı ve Cohen $d$~\cite{cohen1988} şöyledir:
+\begin{equation}
+F=\frac{(\mu_1-\mu_0)^2}{s_1^2+s_0^2+\varepsilon},\qquad d=\frac{\mu_1-\mu_0}{s_p},
+\end{equation}
+\begin{equation}
+s_p=\sqrt{\frac{(n_0-1)s_0^2+(n_1-1)s_1^2}{n_0+n_1-2}},\quad \varepsilon=10^{-12}.
+\end{equation}
+Sütunlar Fisher puanına göre sıralanır. Daha önce seçilmiş bir sütunla mutlak Spearman korelasyonu 0,90 veya üzerinde olan sütun sona ertelenir. Kare düzeyindeki 72 sütun (24 ölçünün ortalaması, standart sapması ve medyanı) için seçim yeniden yapılır.
+
+D01--D10, D13, D14 ve D15'te örnek, z puanı uzayında Öklid uzaklığı küçük olan sınıf merkezine atanır; eşitlikte sınıf 0 verilir. D11, en yüksek Fisher puanlı ölçüde iki sınıf ortalamasının ortasını eşik alır. D12, D08--D10 arasından doğrulamada seçilen kuralın çoğunluk oyudur; seçim ölçütü kare düzeyi dengeli doğruluktur, eşitlikte az öznitelikli kural seçilir. Oy eşitliğinde ortalama uzaklığı küçük olan sınıf, o da eşitse sınıf 0 verilir. Geçerli çekirdeği olmayan kare ``karar yok'' diye kaydedilir ve doğrulukta hata sayılır.
+
+\subsection{D15 ve D16: parlaklık etkisini azaltma}
+D15'te her çekirdeğin maske içi en küçük ($m$) ve en büyük ($M$) değeriyle $x'=(x-m)/(M-m)$ hesaplanır, $q=\min(31,\lfloor 32x'\rfloor)$ ile kuantalanır ve sekiz doku ölçüsü yeniden bulunur (Şekil~\ref{fig:norm}). Bunlar D06'nın sekiz şekil ölçüsüyle birleştirilir. Parlaklık, $m$, $M$ ve diğer birinci derece ölçüler modele verilmez. $M=m$ olan nesne sayısı A'da \V{obj.A.all.na_norm}, B'de \V{obj.B.all.na_norm}'dir. D16, aynı yöntemin D15 tahminlerini kare içinde oylar.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{normalization_example}
+\caption{Aynı çekirdeğin ortak aralıkta (D06/D07) ve çekirdek içi aralıkta (D15) kuantalanması ile 0° GLCM'leri (B maskeleri, logaritmik renk).}\label{fig:norm}\end{figure*}

@@ -1,0 +1,58 @@
+\section{Tartışma}
+\subsection{Kontrol 1: görsel tahmin}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{visual_guess}
+\caption{On doğrulama karesinde insan tahmini ve D12 kararları.}\label{fig:guess}\end{figure}
+%YORUM gorsel
+
+\subsection{Kontrol 2: ön işlemenin etkisi}
+\begin{table}[t]\caption{D07'nin üç görüntü sürümündeki sonucu; maskeler sabittir. CLAHE~\cite{zuiderveld1994}: clipLimit 2,0, $8\times8$ bölme}\label{tab:prep}\centering
+\coltab{tab_preprocessing}\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{preprocessing_example}
+\caption{Aynı karelerin ham, min--maks ve CLAHE sürümleri.}\label{fig:prepex}\end{figure}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{preprocessing}
+\caption{Ön işleme sürümlerine göre D07 dengeli doğruluğu.}\label{fig:prep}\end{figure}
+%YORUM onisleme
+
+\subsection{Kontrol 3: sınır hatasının etkisi}
+\begin{table}[t]\caption{Aynı GT çekirdeklerinde ölçülerin GT'ye göre ortalama mutlak farkı}\label{tab:boundary}\centering
+\coltab{tab_boundary}\end{table}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{boundary}
+\caption{Ölçülerin GT'ye göre göreli mutlak farkı.}\label{fig:boundary}\end{figure}
+%YORUM sinir
+
+\subsection{Hata galerisi}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{error_gallery}
+\caption{Testte gözlenen her hata türü için bir örnek. Segmentasyon hatalarında alanı medyana en yakın, sınıflandırmada merkez uzaklığı farkı en büyük yanlış örnek seçilmiştir.}\label{fig:gallery}\end{figure*}
+%YORUM galeri
+
+\subsection{Araştırma soruları}
+%YORUM sorular
+
+\subsection{Sınırlılıklar}
+%YORUM sinirlilik
+
+\section{İsteğe Bağlı Deneyler}
+Bu bölüm 32 ana deneyin dışındadır.
+\begin{table}[t]\caption{B1: aynı açıklamalı GT çekirdeklerinde D07, üç maskeyle}\label{tab:b1}\centering
+\coltab{tab_b1}\end{table}
+\begin{table}[t]\caption{B2: bütün nesnelerde ve ortak GT çekirdeklerinde D07 (test)}\label{tab:b2}\centering
+\coltab{tab_b2}\end{table}
+\begin{table}[t]\caption{B3: kare girdilerinin karşılaştırması}\label{tab:b3}\centering
+\coltab{tab_b3}\end{table}
+\begin{table}[t]\caption{B4: tekrarlanan izler çıkarılmadan ve çıkarıldıktan sonra D07 (test)}\label{tab:b4}\centering
+\coltab{tab_b4}\end{table}
+\begin{figure*}[t]\centering
+\includegraphics[width=\textwidth]{bonuses}
+\caption{Bonus deneylerinin özeti.}\label{fig:bonus}\end{figure*}
+%YORUM bonus
+
+\section{Sonuç}
+%YORUM sonuc
+
+\section*{Haricî Kod ve Araçlar}
+U-Net mimarisi, eğitim döngüsü ve yama işlemleri ders başlangıç defterinden alınmıştır. Klasik operatörler ara sınav projesindeki kendi kodumdur. NumPy, SciPy~\cite{scipy}, scikit-image~\cite{scikitimage}, OpenCV (CLAHE), pandas, Matplotlib ve PyTorch~\cite{pytorch} kullanılmıştır. Kodun yazımında ve raporun hazırlanmasında yapay zekâ destekli bir kodlama aracından yararlanılmıştır.

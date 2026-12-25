@@ -55,6 +55,18 @@ def test_training():
     assert c["batch"] == 8 and c["patch"] == 256 and c["reference"] == "ST"
 
 
+def test_unet_masks():
+    need("best_model.pth")
+    from PIL import Image
+    files = sorted((config.COLAB / "binary").rglob("*.png"))
+    assert len(files) == 164
+    for p in files[::12]:
+        x = np.array(Image.open(p))
+        assert x.shape == (1024, 1024) and set(np.unique(x)) <= {0, 255}
+    d = rd("results/segmentation/objects.csv")
+    assert d.colab_agreement.dropna().min() > 0.999
+
+
 # ---------------------------------------------------------------- F3–F5
 def test_cells_and_frames():
     c, f = rd("cells.csv"), rd("frames.csv")
