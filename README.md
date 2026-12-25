@@ -37,6 +37,13 @@ Veri: [Fluo-N2DH-GOWT1.zip](https://data.celltrackingchallenge.net/training-data
 
 `s08`, tahmin dosyaları birinci commit'tekiyle birebir aynı değilse çalışmaz. `main.ipynb` maskeden karara kadar her aşamayı yeniden hesaplar ve kayıtlı sonuçlarla karşılaştırır.
 
+Defteri temiz bir oturumda çalıştırmak için (çekirdek sanal ortama bağlanır):
+
+```
+$env:JUPYTER_PATH = "$PWD\.venv\share\jupyter"
+.\.venv\Scripts\python -m ipykernel install --sys-prefix --name gi-final
+.\.venv\Scripts\python -m jupyter nbconvert --to notebook --execute main.ipynb --output main.executed.ipynb --ExecutePreprocessor.kernel_name=gi-final
+```
 Testler: `.\.venv\Scripts\python -m pytest -q`
 
 ## Dosyalar

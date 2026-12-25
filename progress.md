@@ -6,8 +6,8 @@ En yeni kayıt altta. Faz işaretleri `docs/PLAN.md`, kabul kriterleri `docs/ACC
 | # | İş | Neden | Durum |
 |---|---|---|---|
 | 1 | On görsel tahmin (G01–G10: 01 mi, 02 mi?) | Yönerge s.9: sayısal sonuçlardan önce, insan tarafından | geldi (2026-12-25) |
-| 2 | Colab: pilot, ardından `PILOT=False` eğitim; `UNet_final_31027.zip` → `colab/` | Yönerge s.17 | kişi giriş yaptı, eğitimi tarayıcıdan ben çalıştırıyorum |
-| 3 | GitHub deposu ve push onayı | Yönerge s.12, bağlantı raporun ilk sayfasında | sırası gelince |
+| 2 | Colab: pilot, ardından `PILOT=False` eğitim; `UNet_final_31027.zip` → `colab/` | Yönerge s.17 | tamam (2026-12-25, kişinin oturumuyla tarayıcıdan çalıştırıldı) |
+| 3 | GitHub deposu ve push onayı | Yönerge s.12, bağlantı raporun ilk sayfasında | **bekleniyor** |
 
 ## Kayıtlar
 ### 2026-12-25 · F0–F1
@@ -31,6 +31,14 @@ En yeni kayıt altta. Faz işaretleri `docs/PLAN.md`, kabul kriterleri `docs/ACC
 ### 2026-12-25 · F2 görsel tahmin
 - On tahmin proje sohbetinde sinan tarafından yazıldı (`1 2 1 2 2 2 1 1 2 1`) ve hiçbir tahmin ya da metrik üretilmeden önce kaydedildi. Cevap anahtarıyla karşılaştırma s08'de yapılır.
 - Tahmini kimin yaptığı (Vildan mı, sinan mı) bilinmiyor; raporda "kişisel gözlem" diye geçer, yazmadan önce sorulacak.
+
+### 2026-12-25 · F2–F9 gerçek koşu
+- Colab (Tesla T4): pilot sorunsuz; nihai eğitim 10 epoch, 213.9 sn, seçilen epoch 5, doğrulama ST Dice 0.9549. Defter: kişinin Drive'ında `UNet_Starter.ipynb`.
+- 1. commit `e40a54f` (ayarlar + tahminler), 2. commit `ef81066` (test ölçütleri). Aradan sonra tahmin ve ayar dosyaları değişmedi.
+- Test: Dice A 0.942, B 0.960; sayım MAE A 0.59, B 1.00; çekirdek düzeyi en iyi DD 0.734 (A-D10); D12–D14 iki yöntemde 1.000; D15 A 0.568, B 0.542; D16 A 0.588, B 0.735.
+- Görsel tahmin 6/10; D12 10/10.
+- B3: yalnız kare ortalama yoğunluğu testte 1.000 verir; rapor bu kısayolu açıkça tartışır.
+- Rapor 23 sayfa (gövde 18, ekler 19'dan başlar); 48 test geçti.
 
 ## Kararlar
 | Karar | Gerekçe |
