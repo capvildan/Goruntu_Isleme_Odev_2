@@ -1,0 +1,7 @@
+{"ts": "2026-12-25T09:23:13.991", "kind": "run_start", "params": {"only": ["frame_intensity", "protocol", "split_timeline", "track_overlap", "unet_diagram"]}}
+{"ts": "2026-12-25T09:23:17.589", "kind": "figure", "name": "split_timeline"}
+{"ts": "2026-12-25T09:23:19.504", "kind": "figure", "name": "frame_intensity"}
+{"ts": "2026-12-25T09:23:21.436", "kind": "figure", "name": "track_overlap"}
+{"ts": "2026-12-25T09:23:23.736", "kind": "figure", "name": "unet_diagram"}
+{"ts": "2026-12-25T09:23:26.055", "kind": "figure", "name": "protocol"}
+{"ts": "2026-12-25T09:23:26.055", "kind": "run_end", "status": "ok", "duration_s": 21.764}

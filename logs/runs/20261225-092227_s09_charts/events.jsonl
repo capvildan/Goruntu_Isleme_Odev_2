@@ -1,0 +1,2 @@
+{"ts": "2026-12-25T09:22:38.903", "kind": "run_start", "params": {"only": ["frame_intensity", "protocol", "split_timeline", "track_overlap", "unet_diagram"]}}
+{"ts": "2026-12-25T09:22:39.169", "kind": "run_end", "status": "error:KeyError", "duration_s": 11.852}

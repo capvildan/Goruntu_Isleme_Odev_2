@@ -3,24 +3,24 @@
 Her fazın kabul kriterleri `docs/ACCEPTANCE_CRITERIA.md` içindedir. İşaret: `[x]` bitti, `[~]` sürüyor/kişiyi bekliyor, `[ ]` başlamadı.
 
 ## F0 Kurulum ve proje yönetimi
-- [ ] Yönerge okundu, R-xx matrisine çevrildi
-- [ ] `.venv`, paketler, LaTeX, veri seti hazır ve doğrulandı
-- [ ] git deposu, kurallar, plan, kabul kriterleri, reviewer.md
+- [x] Yönerge okundu, R-xx matrisine çevrildi
+- [x] `.venv`, paketler, LaTeX, veri seti hazır ve doğrulandı
+- [x] git deposu, kurallar, plan, kabul kriterleri, reviewer.md
 
 ## F1 Envanter ve bölünme (R-01…R-07)
-- [ ] `split.csv` (boyut, tip, aralık, GT/ST/TRA, kapsam, vize örtüşmesi)
-- [ ] TRA iz kesişimi tablosu
-- [ ] GT/SEG kapsam denetimi
+- [x] `split.csv` (boyut, tip, aralık, GT/ST/TRA, kapsam, vize örtüşmesi)
+- [x] TRA iz kesişimi tablosu
+- [x] GT/SEG kapsam denetimi
 
 ## F2 Görsel tahmin ve U-Net (R-12…R-19, R-70)
-- [ ] Kör görsel tahmin formu üretildi (seed 31027)
-- [ ] On insan tahmini kaydedildi (**kişi**)
-- [ ] `UNet_Starter.ipynb` uyarlandı ve yerelde pilot denendi
-- [ ] Colab pilot + nihai eğitim (**kişi**), ZIP `colab/` altına kondu
+- [x] Kör görsel tahmin formu üretildi (seed 31027)
+- [~] On insan tahmini kaydedildi (**kişi**)
+- [x] `UNet_Starter.ipynb` uyarlandı ve yerelde pilot denendi
+- [~] Colab pilot + nihai eğitim (**kişi**), ZIP `colab/` altına kondu
 - [ ] `training.csv`, `best_model.pth`, maskeler içe aktarıldı ve doğrulandı
 
 ## F3 Son işlem ve nesneler (R-10, R-11, R-20…R-25)
-- [ ] A: vize ayarı ile yeni ayar aynı doğrulama karelerinde karşılaştırıldı
+- [~] A: vize ayarı ile yeni ayar aynı doğrulama karelerinde karşılaştırıldı
 - [ ] B: son işlem seçimi doğrulamada
 - [ ] 164 kare × 2 yöntem etiketli nesneler, süre ölçümü
 

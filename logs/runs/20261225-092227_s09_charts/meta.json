@@ -1,0 +1,32 @@
+{
+  "run_id": "20261225-092227_s09_charts",
+  "stage": "s09_charts",
+  "started_at": "2026-12-25T09:22:27",
+  "seed": 31027,
+  "git_commit": "68a4649",
+  "python": "3.12.10",
+  "platform": "Windows-10-10.0.19044-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "cv2": "5.1.0",
+    "skimage": "0.26.0",
+    "matplotlib": "3.11.2",
+    "pandas": "3.1.2",
+    "tifffile": "2026.12.12",
+    "torch": "2.16.0+cpu"
+  },
+  "params": {
+    "only": [
+      "frame_intensity",
+      "protocol",
+      "split_timeline",
+      "track_overlap",
+      "unet_diagram"
+    ]
+  },
+  "duration_s": 11.852,
+  "status": "error:KeyError",
+  "n_events": 2,
+  "n_traces": 0
+}

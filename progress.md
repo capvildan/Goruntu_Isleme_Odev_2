@@ -1,0 +1,35 @@
+# İlerleme Kaydı
+
+En yeni kayıt altta. Faz işaretleri `docs/PLAN.md`, kabul kriterleri `docs/ACCEPTANCE_CRITERIA.md`.
+
+## Kişiden beklenenler
+| # | İş | Neden | Durum |
+|---|---|---|---|
+| 1 | On görsel tahmin (G01–G10: 01 mi, 02 mi?) | Yönerge s.9: sayısal sonuçlardan önce, insan tarafından | bekleniyor |
+| 2 | Colab: pilot, ardından `PILOT=False` eğitim; `UNet_final_31027.zip` → `colab/` | Yönerge s.17 | bekleniyor |
+| 3 | GitHub deposu ve push onayı | Yönerge s.12, bağlantı raporun ilk sayfasında | sırası gelince |
+
+## Kayıtlar
+### 2026-12-25 · F0–F1
+- Yönerge okundu, R-xx matrisine çevrildi; ortam, paketler, LaTeX ve veri seti doğrulandı (`logs/runs`, s00).
+- `split.csv`: 98 geliştirme, 32 doğrulama, 34 test, 20 tampon.
+- Testteki 12 GT/SEG karesinin tamamı kısmi. Bu yüzden testte tam kare GT metriği verilmez (R-24), nesne eşleştirmesi kullanılır.
+- Test izlerinin çoğu geliştirmede de var (01: 22/23, 02: 21/32). Yeni kayda genelleme iddiası kurulmaz.
+
+### 2026-12-25 · F2 hazırlık
+- Kör tahmin formu üretildi. Colab defteri hazırlandı; eğitim kodu değiştirilmedi, yalnız donanım ve süre kaydı eklendi.
+- Defter yerelde pilot modda uçtan uca çalıştı (12 epoch). Pilot ağırlıkları nihai sonuçta kullanılmaz.
+
+### 2026-12-25 · F3 (A yöntemi)
+- Seçim kuralı taramadan önce sabitlendi: nesne F1 → sayım MAE → ST Dice → liste sırası; yalnız 32 doğrulama karesi.
+- 1. turun en iyisi ızgaranın kenarında çıktı. Tur durduruldu, tablosu `tuning_A_raw_round1.csv` olarak saklandı, ızgara bir kez genişletildi.
+
+## Kararlar
+| Karar | Gerekçe |
+|---|---|
+| Sınıra değen nesne sayılır, sınıflandırmaya girmez | Kesik nesnenin şekil ölçüleri geçersiz; kural iki yöntemde aynı |
+| Doluluğu 0,80 altındaki nesne yalnız işaretlenir | Dışlamak birleşme hatalarını gizler |
+| Kod provası ayrı kopyada, doğrulama karelerini test gibi kullanarak yapıldı | Gerçek test sonucu görülmeden hata ayıklamak |
+
+## Yönerge ile istek arasındaki çelişkiler
+- Şu ana kadar çelişki yok. Not: bütün log ve şekiller saklanır, ancak veri görüntüsü içeren şekiller depoya girmez (s.12).
